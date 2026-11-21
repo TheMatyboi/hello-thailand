@@ -4,6 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Hello Thailand! 2027</title>
+<!-- private trip app: keep it out of search engines -->
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
 <!-- home-screen app: icon, full-screen launch, browser bar colour -->
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -813,8 +816,15 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   // data goes straight through Supabase's REST API (no library needed to load or save);
   // the Supabase library is fetched later, in the background, only for live updates
   var REST = SUPABASE_URL + '/rest/v1/days', SB_LIB = 'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';
+  // edit key from the private link (…/?k=…): kept on this phone, sent with every request; without it the
+  // database refuses edits (see setup.sql). The k stays in the address so "Add to Home Screen" keeps it too
+  var TRIP_KEY = (function(){
+    var m = location.search.match(/[?&]k=([^&#]+)/), k = m ? decodeURIComponent(m[1]) : '';
+    try { if (k) localStorage.setItem('ht-key', k); return k || localStorage.getItem('ht-key') || ''; } catch (e) { return k; }
+  })();
   function api(method, query, body){
     var headers = {apikey: SUPABASE_KEY};
+    if (TRIP_KEY) headers['x-trip-key'] = TRIP_KEY;
     if (body) { headers['Content-Type'] = 'application/json'; headers.Prefer = 'return=minimal'; }
     return fetch(REST + query, {method: method, headers: headers, body: body ? JSON.stringify(body) : undefined})
       .then(function(r){ if (!r.ok) throw new Error('HTTP ' + r.status); return method === 'GET' ? r.json() : null; });
@@ -834,6 +844,8 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     pending++; setSave('Ukládám…');
     function done(err){
       pending--;
+      // no or wrong edit key: nothing to retry, the change stays only on this screen until the next refresh
+      if (err && /^HTTP 40[13]/.test(err.message)) { console.error('Edit refused:', err); setSave('Upravovat jde jen přes soukromý odkaz', true); if (!pending) refetch(); return; }
       if (err) {
         console.error('Supabase update failed:', err);
         failed.push({ids: ids, patch: patch, net: !/^HTTP/.test(err && err.message)}); keepFailed();
