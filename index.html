@@ -495,14 +495,24 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .call .lang{margin-left:auto;flex:none;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em}
 .call .lang + b{margin-left:-4px}
 .facts{margin:0;padding-left:18px;display:grid;gap:8px}
-.embassy{margin:8px 0 0;color:var(--muted)}
+/* the embassy's address: a second line under its number, opens the map */
+.call-sub{display:flex;align-items:flex-start;gap:8px;margin-top:-6px;padding:0 0 12px;color:var(--muted);text-decoration:none}
+.call-sub::before{content:"";flex:none;width:16px;height:16px;margin-top:2px;background:var(--accent);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'/%3E%3Cpath d='M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'/%3E%3Cpath d='M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z'/%3E%3C/svg%3E") center/contain no-repeat}
+.call-sub:hover{color:var(--ink)}
 .checked{margin:-4px 16px 16px;color:var(--muted)}
 .checked a{color:var(--accent)}
 /* converter: two fields side by side, typing in one fills the other */
-.convert{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.convert{display:grid;grid-template-columns:2fr 3fr;gap:12px} /* Kč wider: it also carries the pad thai hint */
 .convert label{display:flex;flex-direction:column;gap:6px;color:var(--ink);font-weight:500}
 .convert input{width:100%;min-width:0;min-height:48px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);font-size:20px;font-weight:400;outline:0;box-shadow:var(--shadow)}
 .cv-rate{margin:10px 0 0;color:var(--muted)}
+/* easter egg: "(16× pad thai)" drawn inside the Kč field right after the number. A hidden copy of the number
+   pushes the hint to where the typed text ends; it can't be edited or selected. The 3px padding keeps the italic
+   ")" from being clipped */
+.cv-field{position:relative;display:block}
+.cv-ghost{position:absolute;inset:0;display:flex;align-items:center;padding:0 13px;overflow:hidden;white-space:nowrap;pointer-events:none;font:400 20px/1 var(--font-geist-sans);font-variant-numeric:tabular-nums}
+.cv-mirror{visibility:hidden;flex:none}
+.cv-hint{min-width:0;margin-left:5px;padding-right:3px;overflow:hidden;text-overflow:ellipsis;color:var(--muted);font-size:12px;font-style:italic}
 
 @media (min-width:760px){
   .nav{position:static;z-index:auto;margin-top:28px;background:none;padding-bottom:0}
@@ -604,7 +614,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       <h2 class="text-label-12 caps"><strong>Přepočet</strong></h2>
       <div class="convert">
         <label class="text-label-13">Bahty (฿)<input id="cvThb" class="text-label-16 tabular-nums" inputmode="decimal" autocomplete="off" placeholder="0"></label>
-        <label class="text-label-13">Koruny (Kč)<input id="cvCzk" class="text-label-16 tabular-nums" inputmode="decimal" autocomplete="off" placeholder="0"></label>
+        <label class="text-label-13">Koruny (Kč)<span class="cv-field"><input id="cvCzk" class="text-label-16 tabular-nums" inputmode="decimal" autocomplete="off" placeholder="0" aria-describedby="cvPad"><span class="cv-ghost" aria-hidden="true"><span class="cv-mirror" id="cvMirror"></span><span class="cv-hint" id="cvPad"></span></span></span></label>
       </div>
       <p class="cv-rate text-label-12" id="cvRate"></p>
     </div>
@@ -616,7 +626,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       <a class="call text-copy-16" href="tel:199"><span>Hasiči</span><span class="lang" title="Mluví thajsky"><span class="sr">mluví thajsky, </span><span aria-hidden="true">TH</span></span><b class="tabular-nums">199</b></a>
       <a class="call text-copy-16" href="tel:+420222420222"><span>Nouzová linka MZV</span><span class="lang" title="Mluví česky"><span class="sr">mluví česky, </span><span aria-hidden="true">CZ</span></span><b class="tabular-nums">+420 222 420 222</b></a>
       <a class="call text-copy-16" href="tel:+6622509223"><span>Česká ambasáda</span><span class="lang" title="Mluví česky"><span class="sr">mluví česky, </span><span aria-hidden="true">CZ</span></span><b class="tabular-nums">+66 2 250 9223</b></a>
-      <p class="embassy text-copy-14">Česká ambasáda: 71/6 Ruam Rudee Soi 2, Ploenchit Rd., Lumpini, Bangkok</p>
+      <a class="call-sub text-copy-14" href="https://www.google.com/maps/search/?api=1&amp;query=Embassy%20of%20the%20Czech%20Republic%2C%2071%2F6%20Ruam%20Rudee%20Soi%202%2C%20Bangkok" target="_blank" rel="noopener" aria-label="Adresa ambasády: 71/6 Ruam Rudee Soi 2, Ploenchit Rd., Lumpini, Bangkok (otevře mapu)">71/6 Ruam Rudee Soi 2, Ploenchit Rd., Lumpini, Bangkok</a>
     </div>
     <div class="panel folds">
     <!-- open until departure, collapsed once the trip starts -->
@@ -1560,14 +1570,21 @@ if (nowDate() >= LANDED) document.getElementById('beforeTrip').open = false;
 <script>
 // ====== Přepočet ฿ ↔ Kč ======
 (function(){
-  // shortcut: fixed rate, ČNB 9. 11. 2026 (100 THB = 64,991 Kč); update it in late January before the freeze
-  var CZK_PER_THB = 0.64991, RATE_NOTE = 'kurz ČNB 9. 11. 2026';
+  // shortcut: fixed rate, ČNB 26. 11. 2026 (100 THB = 65,414 Kč); update it in late January before the freeze
+  var CZK_PER_THB = 0.65414, RATE_NOTE = '(ČNB, 26. 11. 2026)';
   var thb = document.getElementById('cvThb'), czk = document.getElementById('cvCzk');
   function num(v){ return parseFloat(v.replace(/\s/g, '').replace(',', '.')); }
   function out(x){ return isFinite(x) ? Math.round(x).toLocaleString('cs') : ''; }
-  thb.addEventListener('input', function(){ czk.value = thb.value ? out(num(thb.value) * CZK_PER_THB) : ''; });
-  czk.addEventListener('input', function(){ thb.value = czk.value ? out(num(czk.value) / CZK_PER_THB) : ''; });
-  document.getElementById('cvRate').textContent = '1 ฿ ≈ ' + CZK_PER_THB.toLocaleString('cs', {maximumFractionDigits: 2}) + ' Kč · ' + RATE_NOTE;
+  // easter egg for the thrifty one: how many street pad thais the amount would buy (a stall portion is about 60 ฿)
+  var PAD_THAI_THB = 60, padEl = document.getElementById('cvPad'), mirror = document.getElementById('cvMirror');
+  function pad(baht){
+    var n = Math.floor(baht / PAD_THAI_THB);
+    mirror.textContent = czk.value;
+    padEl.textContent = n >= 1 ? '(' + n.toLocaleString('cs') + '× pad thai)' : '';
+  }
+  thb.addEventListener('input', function(){ czk.value = thb.value ? out(num(thb.value) * CZK_PER_THB) : ''; pad(num(thb.value)); });
+  czk.addEventListener('input', function(){ thb.value = czk.value ? out(num(czk.value) / CZK_PER_THB) : ''; pad(num(czk.value) / CZK_PER_THB); });
+  document.getElementById('cvRate').textContent = '1 ฿ ≈ ' + CZK_PER_THB.toLocaleString('cs', {maximumFractionDigits: 2}) + ' Kč ' + RATE_NOTE;
 })();
 </script>
 <script>
