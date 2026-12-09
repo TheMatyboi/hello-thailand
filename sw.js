@@ -1,9 +1,12 @@
 // Hello Thailand – offline support.
-// The page itself: network first (so updates arrive right away), the saved copy when offline.
-// Fonts, the Supabase library and icons: served from the saved copy, refreshed in the background.
+// The page itself: network first (so updates arrive right away), the saved copy when offline or when the
+// network hasn't answered within 3 s (weak signal would otherwise leave a blank screen).
+// Fonts (fonts/), the Supabase library and icons: served from the saved copy, refreshed in the background.
 // Itinerary data (supabase.co) is not handled here: the page keeps its own copy of the last loaded days.
-const CACHE = 'ht-v1';
-const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png'];
+// v2: the Supabase library is now checked by hash, which needs a fresh (CORS) copy instead of the old one
+const CACHE = 'ht-v2';
+const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
+  './fonts/geist-latin.woff2', './fonts/geist-latin-ext.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
@@ -24,15 +27,22 @@ self.addEventListener('fetch', (e) => {
   if (url.hostname.endsWith('supabase.co')) return;
 
   if (req.mode === 'navigate') {
-    e.respondWith(
-      fetch(req)
-        .then((res) => {
-          const copy = res.clone();
-          caches.open(CACHE).then((c) => c.put('./index.html', copy));
-          return res;
-        })
-        .catch(() => caches.match('./index.html'))
-    );
+    const net = fetch(req).then((res) => {
+      if (res.ok) {
+        const copy = res.clone();
+        caches.open(CACHE).then((c) => c.put('./index.html', copy));
+      }
+      return res;
+    });
+    e.waitUntil(net.catch(() => {})); // keep fetching (and saving) the new page after the saved copy was shown
+    e.respondWith(new Promise((resolve) => {
+      const saved = () => caches.match('./index.html');
+      const timer = setTimeout(() => saved().then((hit) => { if (hit) resolve(hit); }), 3000);
+      net.then(
+        (res) => { clearTimeout(timer); resolve(res); },
+        () => { clearTimeout(timer); saved().then((hit) => resolve(hit || Response.error())); }
+      );
+    }));
     return;
   }
 
