@@ -100,11 +100,23 @@
 /* spacing steps: 16px between cards, 24px heading → content, 48px between parts of a screen, 32px before the bottom bar */
 .sec-head{margin:0 0 24px;padding-left:2px}
 .sec-head h2{margin:0;color:var(--ink)}
-html{scroll-behavior:smooth;scroll-padding-top:16px;background:var(--page)}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h,0px) + 16px);background:var(--page)}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-geist-sans);padding-bottom:env(safe-area-inset-bottom,0px)}
 
 /* ---------- hero ---------- */
-.hero{position:relative;overflow:hidden;color:var(--ink);padding:calc(env(safe-area-inset-top,0px) + 28px) 0 20px}
+/* the title bar sticks to the top. Once a screen's own heading scrolls under it, the logotype slides up out
+   of view and the screen's name slides in from below (like climblife.app) */
+.hero{position:sticky;top:0;z-index:15;color:var(--ink);background:var(--page);padding:calc(env(safe-area-inset-top,0px) + 12px) 0 12px}
+/* the same 28px fade as above the bottom bar, hanging below the title bar; only once the page is scrolled, so it
+   never washes out the screen heading at rest. On Slovník the stuck search bar carries it instead */
+.hero::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--page),color-mix(in srgb,var(--page) 0%,transparent));pointer-events:none;opacity:0;transition:opacity .2s}
+.hero.scrolled::after{opacity:1}
+body[data-screen="slovnik"] .hero::after{display:none}
+.hero-title{position:relative;overflow:hidden}
+.hero h1{transition:transform .2s ease-out}
+.hero-page{position:absolute;inset:0;display:flex;align-items:center;margin:0;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;color:var(--ink);font:600 20px/1.2 var(--font-geist-sans);letter-spacing:-0.02em;transform:translateY(100%);transition:transform .2s ease-out}
+.hero.show-page h1{transform:translateY(-100%)}
+.hero.show-page .hero-page{transform:none}
 .hero-in{position:relative;max-width:393px;margin:0 auto;padding:0 16px;container-type:inline-size}
 .toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:30;display:flex;align-items:center;gap:8px;transform:translateX(-50%);transition:opacity .25s,transform .25s}
 .toast.off{opacity:0;transform:translate(-50%,8px);pointer-events:none}
@@ -327,7 +339,8 @@ select option{background:var(--surface);color:var(--ink)}
   /* one centred frame on every screen, so the title, tabs and content always line up */
   .hero-in,.wrap{max-width:880px}
   .hero-in,.wrap{padding:0 24px}
-  .hero{padding:calc(env(safe-area-inset-top,0px) + 56px) 0 28px}
+  .hero{padding:calc(env(safe-area-inset-top,0px) + 20px) 0 16px}
+  .hero-page{font-size:28px}
   /* text-heading-40 values; the scale classes are not responsive on their own */
   .hero h1{font:600 40px/48px var(--font-geist-sans);letter-spacing:-2.4px}
   .overview{grid-template-columns:1.35fr 1fr}
@@ -438,8 +451,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .pron[open] summary::after{content:"▴"}
 .pron p{margin:0 0 4px}
 /* search + section shortcuts stay at the top while scrolling */
-.dict-bar{position:sticky;top:0;z-index:5;margin:0 -16px 16px;padding:8px 16px;background:var(--page)}
-.dict-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:16px;background:linear-gradient(var(--page),color-mix(in srgb,var(--page) 0%,transparent));pointer-events:none}
+.dict-bar{position:sticky;top:var(--bar-h,0px);z-index:5;margin:0 -16px 16px;padding:8px 16px;background:var(--page)}
+.dict-bar::after{content:"";position:absolute;left:0;right:0;top:100%;height:28px;background:linear-gradient(var(--page),color-mix(in srgb,var(--page) 0%,transparent));pointer-events:none}
 .dict-jump{display:flex;gap:6px;overflow-x:auto;margin:0 -16px;padding:0 16px;scrollbar-width:none;-webkit-mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent);mask-image:linear-gradient(to right,transparent,#000 16px,#000 calc(100% - 16px),transparent)}
 .dict-jump::-webkit-scrollbar{display:none}
 .dict-jump[hidden]{display:none}
@@ -517,7 +530,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 @media (min-width:760px){
   .nav{position:static;z-index:auto;margin-top:28px;background:none;padding-bottom:0}
   .nav::before{display:none}
-  .nav{max-width:880px;margin:28px auto 0;padding:0 24px}
+  .nav{max-width:880px;margin:12px auto 0;padding:0 24px}
   .nav-in{display:inline-flex;gap:2px;margin:0}
   .nav a{flex:none;flex-direction:row;gap:8px;min-height:0;padding:6px 14px;border-radius:11px}
   .nav a:hover{color:var(--ink)}
@@ -557,7 +570,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 </svg>
 <header class="hero">
   <div class="hero-in">
-    <h1 class="text-heading-40">Hello <span>Thailand!</span> 2027</h1>
+    <div class="hero-title"><h1 class="text-heading-40">Hello <span>Thailand!</span> 2027</h1><p class="hero-page" id="heroPage" aria-hidden="true"></p></div>
   </div>
   <nav class="nav" aria-label="Hlavní navigace"><div class="nav-in">
     <a href="#/dnes" data-screen="dnes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M16 3l0 4"/><path d="M8 3l0 4"/><path d="M4 11l16 0"/><path d="M8 15h2v2h-2l0 -2"/></svg><span class="text-label-12">Dnes</span></a>
@@ -568,6 +581,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 </header>
 <main class="wrap">
 <section class="screen" data-screen="domu" id="screen-domu" tabindex="-1">
+  <header class="sec-head"><h2 class="text-heading-32">Plán</h2></header>
   <section class="overview">
     <div class="col">
     <div class="panel">
@@ -765,6 +779,7 @@ function nowDate(){
     document.body.dataset.screen = name;
     document.title = (name === 'domu' ? '' : NAMES[name] + ' · ') + 'Hello Thailand! 2027';
     if (!first) { window.scrollTo({top: 0, left: 0, behavior: 'instant'}); secs[name].focus({preventScroll: true}); }
+    syncTitle();
   }
   // switch first, then record the URL: some viewers (e.g. a preview of a local file) refuse URL changes
   function go(n){
@@ -773,6 +788,19 @@ function nowDate(){
     if (location.hash !== '#/' + n) { try { history.pushState(null, '', '#/' + n); } catch (e) {} }
   }
   window.HT = {go: go};
+  // sticky bar: the screen's name replaces the logotype once the screen's own heading is under the bar
+  var hero = document.querySelector('.hero'), heroPage = document.getElementById('heroPage'), queued = false;
+  function syncTitle(){
+    var h = current && secs[current].querySelector('.sec-head h2');
+    if (h) heroPage.textContent = h.textContent;
+    hero.classList.toggle('show-page', !!h && h.getBoundingClientRect().bottom < hero.getBoundingClientRect().bottom);
+    hero.classList.toggle('scrolled', window.scrollY > 0);
+  }
+  window.addEventListener('scroll', function(){ if (!queued) { queued = true; requestAnimationFrame(function(){ queued = false; syncTitle(); }); } }, {passive: true});
+  // the bar's height, for what sticks or scrolls to just below it (Slovník search, jumps to a day)
+  function barH(){ document.documentElement.style.setProperty('--bar-h', hero.offsetHeight + 'px'); }
+  if (window.ResizeObserver) new ResizeObserver(barH).observe(hero);
+  barH();
   links.forEach(function(a){
     a.addEventListener('click', function(e){
       if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || e.button) return;
@@ -1551,7 +1579,8 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       // shortcut chip: scroll the section to just below the sticky bar
       var chip = mk('button', 'text-label-14', g.title); chip.type = 'button';
       chip.addEventListener('click', function(){
-        var y = sec.getBoundingClientRect().top + window.scrollY - bar.offsetHeight - 8;
+        // land just below the stuck title bar + search bar
+        var y = sec.getBoundingClientRect().top + window.scrollY - document.querySelector('.hero').offsetHeight - bar.offsetHeight - 8;
         (document.scrollingElement || document.documentElement).scrollTo({top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth'});
       });
       jump.appendChild(chip);
