@@ -410,6 +410,13 @@ select option{background:var(--surface);color:var(--ink)}
 .nav a{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:50px;padding:6px 4px 4px;border-radius:11px;color:var(--muted);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
 .nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
 .nav a[aria-current="page"]{background:var(--page);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* phone bar: the current screen shows a dot instead of its name (the name stays in place, invisible, for screen
+   readers and so nothing shifts); the desktop tabs keep their names */
+@media (max-width:759px){
+  .nav a span{position:relative}
+  .nav a[aria-current="page"] span{color:transparent}
+  .nav a[aria-current="page"] span::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--ink)}
+}
 body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 /* the save toast floats in front of the bar (z-index 30 over 20), just above its tabs */
 .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
