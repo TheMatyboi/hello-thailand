@@ -33,7 +33,6 @@
   --accent:#1e5bd7; --accent-soft:#e3ecfc; --on-accent:var(--white);
   /* danger: today, weekend labels, remove */
   --danger:#c81e3c; --on-danger:var(--white);
-  /* complementary red for weekday abbreviations */
   /* reservation status */
   /* Tropical status palette, chosen to sit around the blue accent: coral, mango, mint, fuchsia */
   --s-no-bg:#ffb199; --s-no-ink:#8c2a12;
@@ -344,6 +343,7 @@ select option{background:var(--surface);color:var(--ink)}
 .faq-status li{display:grid;grid-template-columns:10em 1fr;align-items:center;gap:12px}
 .faq-status .sw{justify-self:start}
 .faq .steps{margin:0;padding-left:20px;display:grid;gap:8px}
+.faq .steps:not(:last-child){margin-bottom:10px}
 .faq .steps code{display:inline-block;margin-top:6px}
 .sw{display:inline-flex;align-items:center;gap:6px;border-radius:6px;padding:2px 8px;white-space:nowrap;font-size:12px;line-height:18px}
 .face{width:14px;height:14px;flex:none}
@@ -451,12 +451,13 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .row-link span{color:var(--muted);text-align:right}
 .row-link span::after{content:"›";margin-left:8px}
 .panel.flush{padding:0}
-/* Dnes: tomorrow as one quiet row */
-.tomorrow{justify-content:flex-start;min-height:56px;padding:8px 16px}
+/* Dnes: tomorrow as one quiet grey row, no card around it */
+.tomorrow{justify-content:flex-start;min-height:56px;padding:10px 16px;background:var(--well)}
+.tomorrow:hover{background:var(--fill)}
 .tomorrow span{text-align:left}
 .tomorrow span::after{content:none}
 .tomorrow::after{content:"›";margin-left:auto;color:var(--muted)}
-.tm-when{flex:none;color:var(--muted);letter-spacing:.06em}
+.tm-when{flex:none;color:var(--muted);font-weight:600;letter-spacing:.06em}
 .tm-text{flex:1;min-width:0;display:flex;flex-direction:column}
 .tm-text strong{color:var(--ink)}
 .tm-prog{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -779,27 +780,66 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
     </details>
     </div>
   <section class="panel folds faq" id="faq">
-    <h2 class="faq-title text-label-12 caps"><strong>Jak to funguje</strong></h2>
+    <h2 class="faq-title text-label-12 caps"><strong>Jak tuhle appku používat</strong></h2>
     <details class="fold">
       <summary><h3 class="text-label-14"><strong>Jak něco upravím?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
-      <div class="a text-copy-16"><p><strong>Místo a dny:</strong> rozbalte zastávku v Trase a ťukněte na <strong class="ui">Upravit zastávku</strong>. Nová zastávka: <strong class="ui">+ Přidat zastávku</strong> pod Trasou.</p>
-      <p><strong>Ubytování</strong> (stav, odkazy, check-in, kdo rezervoval) platí pro celou zastávku: ťukněte na kartu <strong class="ui">Ubytování</strong> v rozbalené zastávce. Odkaz z Google Map se na obrazovce Dnes ukáže jako tlačítko <strong class="ui">Navigovat</strong>.</p>
-      <p><strong>Den:</strong> ťukněte na kartu dne a pište program nebo poznámky, pak <strong class="ui">Hotovo</strong>. Check-out se píše k poslednímu dni zastávky.</p>
-      <p>Ukládá se to samo a ostatní to hned uvidí. Bez signálu se změny odešlou, až se připojíte.</p></div>
+      <div class="a text-copy-16"><ul class="steps">
+        <li><strong>Zastávka:</strong> v Trase ji rozbalte a ťukněte na <strong class="ui">Upravit zastávku</strong>. Novou přidáte přes <strong class="ui">+ Přidat zastávku</strong>.</li>
+        <li><strong>Ubytování:</strong> ťukněte na kartu <strong class="ui">Ubytování</strong> v rozbalené zastávce. Stav, odkazy, check-in a kdo rezervoval platí pro celou zastávku.</li>
+        <li><strong>Den:</strong> ťukněte na kartu dne, napište program nebo poznámky a dejte <strong class="ui">Hotovo</strong>. Check-out patří k poslednímu dni zastávky.</li>
+      </ul>
+      <p>Ukládá se to samo a ostatní to hned uvidí.</p></div>
     </details>
     <details class="fold">
-      <summary><h3 class="text-label-14"><strong>Co znamenají barvy?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
+      <summary><h3 class="text-label-14"><strong>Proč mi to nejde upravit?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
+      <div class="a text-copy-16"><p>Upravovat jde jen ze soukromého odkazu, který jste dostali (končí na <code>?k=…</code>). Bez něj aplikaci jen prohlížíte a při úpravě uvidíte <strong>Upravovat jde jen přes soukromý odkaz</strong>.</p>
+      <p>Odkaz stačí jednou otevřít, telefon si ho zapamatuje. Kdo ho nemá, ať si o něj řekne Matymu.</p></div>
+    </details>
+    <details class="fold">
+      <summary><h3 class="text-label-14"><strong>Jak si ji dám na plochu?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
+      <div class="a text-copy-16"><p>Otevřete <strong>soukromý odkaz</strong> a pak:</p>
+      <ul class="steps">
+        <li><strong>iPhone:</strong> v Safari <strong class="ui">Sdílet</strong> → <strong class="ui">Přidat na plochu</strong>.</li>
+        <li><strong>Android:</strong> v Chromu menu <strong class="ui">⋮</strong> → <strong class="ui">Přidat na plochu</strong>.</li>
+      </ul>
+      <p>Z plochy se aplikace otevře přes celou obrazovku a spustí se i bez signálu.</p></div>
+    </details>
+    <details class="fold">
+      <summary><h3 class="text-label-14"><strong>Co když nemám signál?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
+      <div class="a text-copy-16"><p>Aplikace ukáže poslední data, která si stáhla. Na obrazovce Dnes uvidíte, jak jsou stará (třeba <strong>data z 7:42</strong>).</p>
+      <ul class="steps">
+        <li><strong>Offline – poslední uložená verze:</strong> nové změny od ostatních se zatím nenačetly. Kulatým tlačítkem vedle to zkusíte znovu.</li>
+        <li><strong>Bez signálu – uloží se po připojení:</strong> vaše úpravy počkají v telefonu a odešlou se samy.</li>
+      </ul></div>
+    </details>
+    <details class="fold">
+      <summary><h3 class="text-label-14"><strong>Co ukazuje Dnes?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
+      <div class="a text-copy-16"><ul class="steps">
+        <li><strong>Před odletem:</strong> nejbližší noc bez ubytování a seznam věcí, které musíme zařídit.</li>
+        <li><strong>Na cestě:</strong> kde dnes jsme a program, ubytování s tlačítkem <strong class="ui">Navigovat</strong> a pod tím, co nás čeká zítra.</li>
+      </ul>
+      <p>Ťuknutím na místo nebo na zítřek otevřete ten den v Plánu.</p></div>
+    </details>
+    <details class="fold">
+      <summary><h3 class="text-label-14"><strong>Jak použít Slovník?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
+      <div class="a text-copy-16"><ul class="steps">
+        <li><strong>Ukázat:</strong> ťukněte na frázi, ukáže se přes celou obrazovku a telefon jen otočíte k Thajci.</li>
+        <li><strong>Přehrát:</strong> tlačítko <strong class="ui">Přehrát</strong> frázi přečte nahlas. Na iPhonu se objeví, až si stáhnete thajský hlas: Nastavení → Zpřístupnění → Mluvený obsah → Hlasy → Thajština.</li>
+        <li><strong>Hledat:</strong> česky i thajsky, diakritiku psát nemusíte.</li>
+      </ul></div>
+    </details>
+    <details class="fold">
+      <summary><h3 class="text-label-14"><strong>Co znamenají barvy a značky?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
       <div class="a text-copy-16"><ul class="faq-status">
         <li><span class="sw s-no text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-no"/></svg><strong>Nerezervováno</strong></span>zatím to nikdo nezařídil</li>
         <li><span class="sw s-yes text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-yes"/></svg><strong>Rezervováno</strong></span>zamluveno, ale nezaplaceno</li>
         <li><span class="sw s-paid text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-paid"/></svg><strong>Zaplaceno</strong></span>hotovo</li>
         <li><span class="sw s-x text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-x"/></svg><strong>Zrušeno</strong></span>rezervace padla</li>
       </ul>
-      <p>V kalendáři mají dny stejné barvy. Fialová tečka znamená, že je s námi A². Ťuknutím na den v kalendáři na něj skočíte.</p></div>
-    </details>
-    <details class="fold">
-      <summary><h3 class="text-label-14"><strong>Jde to mít v telefonu jako aplikaci?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
-      <div class="a text-copy-16"><p>Ano. Na iPhonu v Safari ťukněte na <strong class="ui">Sdílet</strong> a pak <strong class="ui">Přidat na plochu</strong>. Na Androidu v Chromu otevřete menu <strong class="ui">⋮</strong> a zvolte <strong class="ui">Přidat na plochu</strong>.</p></div>
+      <ul class="steps">
+        <li><strong>V kalendáři</strong> mají dny stejné barvy a značku: <strong>!</strong> nezařízeno, <strong>✓</strong> rezervováno, <strong>✓✓</strong> zaplaceno, <strong>×</strong> zrušeno, <strong>✈</strong> let. Dnešek má modrý rámeček a ťuknutím na den na něj skočíte.</li>
+        <li><strong>V Trase</strong> je zastávka, kde zrovna jsme, modře (třeba <strong>Den 2 ze 3</strong>) a cesta za námi je plnou čarou.</li>
+      </ul></div>
     </details>
   </section>
   </div>
@@ -821,6 +861,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 var TRIP_START = new Date(2027,1,14), TRIP_END = new Date(2027,2,17);
 // flights: leave Prague so 13. 2. 12:40, land in Bangkok ne 14. 2. 10:25 (= 03:25 UTC), fly home st 17. 3. 11:25
 var FLIGHT_OUT = new Date(2027,1,13), LANDED = new Date(Date.UTC(2027,1,14,3,25)), OUT_TIME = '12:40', HOME_TIME = '11:25';
+// today at 0:00, for whole-day comparisons
+function todayStart(){ var t = nowDate(); t.setHours(0,0,0,0); return t; }
 function nowDate(){
   var m = location.search.match(/[?&]today=(\d{4})-(\d{2})-(\d{2})/);
   return m ? new Date(+m[1], +m[2] - 1, +m[3], 12) : new Date();
@@ -830,7 +872,7 @@ function nowDate(){
   Object.keys(NAMES).forEach(function(n){ secs[n] = document.querySelector('.screen[data-screen="' + n + '"]'); });
   var links = document.querySelectorAll('.nav a');
   // no screen in the address: Dnes while we're in Thailand, Plán before and after
-  function home(){ var t = nowDate(); t.setHours(0,0,0,0); return t >= TRIP_START && t <= TRIP_END ? 'dnes' : 'domu'; }
+  function home(){ var t = todayStart(); return t >= TRIP_START && t <= TRIP_END ? 'dnes' : 'domu'; }
   function parse(){ var m = location.hash.match(/^#\/([a-z]+)/); return m && secs[m[1]] ? m[1] : home(); }
   function apply(name){
     if (name === current) return;
@@ -839,7 +881,7 @@ function nowDate(){
     links.forEach(function(a){ if (a.dataset.screen === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     placePill();
     document.body.dataset.screen = name;
-    document.title = (name === 'domu' ? '' : NAMES[name] + ' · ') + 'Hello Thailand! 2027';
+    document.title = (name === 'domu' ? '' : NAMES[name] + ' – ') + 'Hello Thailand! 2027';
     if (!first) { window.scrollTo({top: 0, left: 0, behavior: 'instant'}); secs[name].focus({preventScroll: true}); }
     syncTitle();
   }
@@ -894,23 +936,28 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   var START = TRIP_START, A2_LAST = 11;
   var DAYS = ['ne','po','út','st','čt','pá','so'];
   var MONTH_NAMES = ['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
-  var STATUSES = ['Nerezervováno! >:(','Rezervováno. :)','Zaplaceno! :D','Zrušeno! <:('];
   var PEOPLE = ['Maty','Lucie','Jasan','Špony','Adéla'];
-  var STAV_CLASS = {'Nerezervováno! >:(':'s-no','Rezervováno. :)':'s-yes','Zaplaceno! :D':'s-paid','Zrušeno! <:(':'s-x'};
-  // stored values keep their emoticons (older data and other open pages rely on them); the UI shows a face icon instead
-  var STAV_LABEL = {'s-no':'Nerezervováno','s-yes':'Rezervováno','s-paid':'Zaplaceno','s-x':'Zrušeno'};
+  // accommodation statuses, in picker order. value: what's stored, emoticon included (older data and other open
+  // pages rely on it); the UI shows the face icon (cls) and label instead. mark: the calendar's sign. re: matches
+  // older saved variants ("Nerezervováno.", "Zrušené!" …). booked: the night is sorted out
+  var STAV = [
+    {value: 'Nerezervováno! >:(', cls: 's-no', label: 'Nerezervováno', mark: '!', re: /^nerez/i},
+    {value: 'Rezervováno. :)', cls: 's-yes', label: 'Rezervováno', mark: '✓', re: /^rezerv/i, booked: true},
+    {value: 'Zaplaceno! :D', cls: 's-paid', label: 'Zaplaceno', mark: '✓✓', re: /^zapl/i, booked: true},
+    {value: 'Zrušeno! <:(', cls: 's-x', label: 'Zrušeno', mark: '×', re: /^zruš/i}
+  ];
+  function stavOf(v){ v = v || ''; return STAV.filter(function(s){ return s.re.test(v); })[0] || null; }
   var SVG_NS = 'http://www.w3.org/2000/svg';
   function faceEl(sc){
     var svg = document.createElementNS(SVG_NS, 'svg'), use = document.createElementNS(SVG_NS, 'use');
     svg.setAttribute('class', 'face'); svg.setAttribute('aria-hidden', 'true'); use.setAttribute('href', '#face-' + sc);
     svg.appendChild(use); return svg;
   }
-  function stavPill(sc){
-    var pill = document.createElement('span'); pill.className = 'sw text-label-14 ' + sc;
-    pill.appendChild(faceEl(sc)); var b = document.createElement('strong'); b.textContent = STAV_LABEL[sc]; pill.appendChild(b);
+  function stavPill(st){
+    var pill = document.createElement('span'); pill.className = 'sw text-label-14 ' + st.cls;
+    pill.appendChild(faceEl(st.cls)); var b = document.createElement('strong'); b.textContent = st.label; pill.appendChild(b);
     return pill;
   }
-  var STAV_MARK = {'s-no':'!','s-yes':'✓','s-paid':'✓✓','s-x':'×'};
   var timeline = document.getElementById('timeline'),
       statsEl = document.getElementById('stats'), todayEl = document.getElementById('today'), calEl = document.getElementById('calendar'), saveEl = document.getElementById('save');
   var rows = [], pending = 0, timers = {}, needsRender = false, renderQueued = false, openKey = null;
@@ -967,6 +1014,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   function send(ids, col, value){
     var patch = {}; patch[col] = value; write([].concat(ids), patch);
   }
+  function failMsg(){ setSave(failed.every(function(x){ return x.net; }) ? 'Bez signálu – uloží se po připojení' : 'Uložení se nepovedlo', true); }
   function write(ids, patch){
     pending++; setSave('Ukládám…');
     function done(err){
@@ -976,12 +1024,11 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       if (err) {
         console.error('Supabase update failed:', err);
         failed.push({ids: ids, patch: patch, net: !/^HTTP/.test(err && err.message)}); keepFailed();
-        setSave(failed.every(function(x){ return x.net; }) ? 'Bez signálu – uloží se po připojení' : 'Uložení se nepovedlo', true);
-        showRetry(resendFailed);
+        failMsg(); showRetry(resendFailed);
       }
       if (pending) return;
-      if (failed.length) setSave(failed.every(function(x){ return x.net; }) ? 'Bez signálu – uloží se po připojení' : 'Uložení se nepovedlo', true);
-      else { setSave('Uloženo'); showRetry(null); saveCache(); keepFailed(); if (needsRender && !busy()) { needsRender = false; render(); } }
+      if (failed.length) failMsg();
+      else { setSave('Uloženo'); showRetry(null); saveCache(); keepFailed(); renderIfIdle(); }
     }
     api('PATCH', '?id=in.(' + ids.join(',') + ')', patch).then(function(){ done(null); }, done);
   }
@@ -999,25 +1046,21 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     if (Object.keys(timers).length || pending || failed.length) { flushQueued(); e.preventDefault(); e.returnValue = ''; }
   });
   function el(tag, cls, text){ var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
-  // ?today=2027-02-20 pretends it is that day (preview the trip without waiting for it)
+  // "Check-in <b>od 14:00</b>": a grey label and its value
+  function labelled(label, value){ var p = el('p', 'stay-who text-label-14', label + ' '); p.appendChild(el('strong', null, value)); return p; }
   // place names are always in capitals: saved that way from both the Trasa form and the day card,
   // and older mixed-case values are read that way, so "Krabi" and "KRABI" are one place
   function placeName(v){ return (v || '').trim().toLocaleUpperCase('cs'); }
   function dateOf(row){ var d = new Date(START); d.setDate(START.getDate() + row.id - 1); return d; }
+  // whole days from a to b (rounded, so a DST change in between doesn't matter)
+  function daysBetween(a, b){ return Math.round((b - a) / 864e5); }
+  // "15. 2." or "15. 2. – 17. 2." for a run of days
+  function rangeLabel(list){ var a = dateOf(list[0]), b = dateOf(list[list.length - 1]); return list.length > 1 ? fmt(a) + ' – ' + fmt(b) : fmt(a); }
   function fmt(d){ return d.getDate() + '.\u00a0' + (d.getMonth()+1) + '.'; }
   // "den 2 ze 3", "den 5 z 32": ze before numbers that start with a cluster (dvou, tří, čtyř, šesti, sedmi, dvanácti…)
   function zOf(n){ return /^([2-467]|1[2-467]|[23]\d)$/.test(n) ? ' ze ' : ' z '; }
   function sameDay(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
   function dny(n){ return n === 1 ? 'den' : n >= 2 && n <= 4 ? 'dny' : 'dní'; }
-  // map any saved variant ("Nerezervováno.", "Zrušené!" …) to the current label
-  function stavKey(v){
-    v = v || '';
-    if (/^nerez/i.test(v)) return STATUSES[0];
-    if (/^rezerv/i.test(v)) return STATUSES[1];
-    if (/^zapl/i.test(v)) return STATUSES[2];
-    if (/^zruš/i.test(v)) return STATUSES[3];
-    return '';
-  }
   function parseLinks(text){
     return (text || '').split('\n').map(function(line){
       line = line.trim(); var m = line.match(/^(.*?)\s*\|?\s*(https?:\/\/\S+)$/i);
@@ -1038,6 +1081,8 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   if (document.fonts) document.fonts.ready.then(fitAll);
   // who booked: a row of initials in the day card. One tap picks, tapping the chosen one again clears it
   function ids(list){ return list.map(function(r){ return r.id; }); }
+  // a stop-wide value: set on every day of the stop, saved in one request
+  function setAll(list, patch){ list.forEach(function(r){ Object.assign(r, patch); }); write(ids(list), patch); }
   function whoRow(list, dayName){
     var row = list[0];
     var wrap = el('div', 'row who-row'); wrap.appendChild(el('span', 'lbl text-label-13', 'Rezervoval(a)'));
@@ -1048,7 +1093,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       b.setAttribute('aria-label', n); b.setAttribute('aria-pressed', row.booked_by === n ? 'true' : 'false');
       b.addEventListener('click', function(){
         var v = row.booked_by === n ? '' : n;
-        list.forEach(function(r){ r.booked_by = v; }); write(ids(list), {booked_by: v});
+        setAll(list, {booked_by: v});
         document.querySelectorAll('.avatars[data-day="' + row.id + '"] .avatar').forEach(function(x){ x.setAttribute('aria-pressed', x.getAttribute('aria-label') === v ? 'true' : 'false'); });
       });
       avatars.appendChild(b);
@@ -1056,24 +1101,16 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     wrap.appendChild(avatars);
     return wrap;
   }
-  function makeSelect(opts, val, cls, onch, label, hint, textOf){
-    var s = document.createElement('select'); s.setAttribute('aria-label', label);
-    var e = document.createElement('option'); e.value = ''; e.textContent = hint; s.appendChild(e);
-    opts.concat(val && opts.indexOf(val) < 0 ? [val] : []).forEach(function(o){ var op = document.createElement('option'); op.value = o; op.textContent = textOf ? textOf(o) : o; s.appendChild(op); });
-    s.value = val || ''; s.className = 'fit text-button-14 ' + cls(s.value);
-    s.addEventListener('change', function(){ s.className = 'fit text-button-14 ' + cls(s.value); fitSelect(s); onch(s.value); });
-    return s;
-  }
-  // ids: save to these days instead of just row's (a stop-wide field)
-  function editable(parent, cls, row, col, ph, onInput, label, multiline, ids){
+  // saveIds: save to these days instead of just row's (a stop-wide field)
+  function editable(parent, cls, row, col, ph, onInput, label, multiline, saveIds){
     var d = el('div', cls); d.textContent = row[col] || ''; d.setAttribute('data-ph', ph);
     d.setAttribute('role', 'textbox'); d.setAttribute('aria-label', label); d.setAttribute('aria-placeholder', ph);
     if (multiline) d.setAttribute('aria-multiline', 'true');
     else d.addEventListener('keydown', function(e){ if (e.key === 'Enter') { e.preventDefault(); d.blur(); } });
     try { d.contentEditable = 'plaintext-only'; } catch(e) { d.contentEditable = 'true'; }
-    d.addEventListener('input', function(){ var v = d.innerText.replace(/\n+$/,''); row[col] = col === 'lok' ? v.toLocaleUpperCase('cs') : v; queue(ids || row.id, col, row[col]); if (onInput) onInput(); });
+    d.addEventListener('input', function(){ var v = d.innerText.replace(/\n+$/,''); row[col] = col === 'lok' ? v.toLocaleUpperCase('cs') : v; queue(saveIds || row.id, col, row[col]); if (onInput) onInput(); });
     // rebuild a moment after leaving the field, so a tap that caused the blur (e.g. on a Trasa chip) still lands
-    d.addEventListener('blur', function(){ setTimeout(function(){ if (needsRender && !busy()) { needsRender = false; render(); } }, 250); });
+    d.addEventListener('blur', function(){ setTimeout(renderIfIdle, 250); });
     parent.appendChild(d);
     return d;
   }
@@ -1127,7 +1164,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       if (commit && commit() === false && !force) return;
       commit = null; closeEditing = editingEl = null; showRead(); flushQueued();
       if (!force) hit.focus();
-      if (needsRender && !busy()) { needsRender = false; render(); }
+      renderIfIdle();
     }
     hit.addEventListener('click', function(){
       if (closeEditing) closeEditing(true);
@@ -1160,8 +1197,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     routeFoot.hidden = !hasFree;
     if (stopForm.hidden) addStop.hidden = !hasFree;
 
-    var today = nowDate(); today.setHours(0,0,0,0);
-    var diff = Math.round((FLIGHT_OUT - today) / 864e5);
+    var diff = daysBetween(todayStart(), FLIGHT_OUT);
     // countdown to leaving Prague: 000 on the day we fly, gone once we've landed in Bangkok (Dnes takes over)
     function zbyva(n){ return n >= 2 && n <= 4 ? 'zbývají' : 'zbývá'; }
     statsEl.innerHTML = '';
@@ -1189,7 +1225,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     // the place name opens this day in Plán
     var title = el('a', 'place-link ' + (!placeName(row.lok) ? 'text-heading-24' : 'text-heading-32') + (placeName(row.lok) ? '' : ' muted'), (prev ? placeName(prev.lok) + ' → ' : '') + (placeName(row.lok) || 'Místo zatím není určeno'));
     title.href = '#day-' + row.id; title.setAttribute('aria-label', title.textContent + ', otevřít v plánu');
-    title.addEventListener('click', function(e){ e.preventDefault(); if (window.HT) window.HT.go('domu'); goToDay(row.id); });
+    title.addEventListener('click', function(e){ e.preventDefault(); window.HT.go('domu'); goToDay(row.id); });
     card.appendChild(title);
     var prog = (row.prog || '').trim();
     card.appendChild(el('p', 'text-copy-16 pre' + (prog ? '' : ' muted'), prog || 'Program zatím není vyplněný.'));
@@ -1200,20 +1236,20 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     if (prev && (prev.checkout || '').trim()) {
       var from = el('div', 'panel today-stay'), fh = el('h2', 'text-label-14'); fh.appendChild(el('strong', null, 'Odjezd z ' + placeName(prev.lok)));
       from.appendChild(fh);
-      var cout = el('p', 'stay-who text-label-14', 'Check-out '); cout.appendChild(el('strong', null, prev.checkout.trim())); from.appendChild(cout);
+      from.appendChild(labelled('Check-out', prev.checkout.trim()));
       wrap.appendChild(from);
     }
     // tonight's bed, its own card: status, who booked, other links, then the Navigovat button where the thumb is
     var stop = segments().filter(function(sg){ return sg.rows.indexOf(row) >= 0; })[0];
-    var links = parseLinks(stop && stop.name ? stopLinks(stop.rows) : row.links), st = stavKey(row.stav);
+    var links = parseLinks(stop && stop.name ? stopLinks(stop.rows) : row.links), st = stavOf(row.stav);
     if (!isHomeDay(row) && (links.length || st || row.booked_by || (row.checkin || '').trim())) {
       var stay = el('div', 'panel today-stay'), top = el('div', 'stay-top'), sh = el('h2', 'text-label-14');
       sh.appendChild(el('strong', null, prev ? 'Nové ubytování' : 'Ubytování')); top.appendChild(sh);
-      if (st) top.appendChild(stavPill(STAV_CLASS[st]));
+      if (st) top.appendChild(stavPill(st));
       stay.appendChild(top);
       // who booked: shown, not editable here; it's changed in the day card on Plán
-      if (row.booked_by) { var who = el('p', 'stay-who text-label-14', 'Rezervoval(a) '); who.appendChild(el('strong', null, row.booked_by)); stay.appendChild(who); }
-      if ((row.checkin || '').trim()) { var cin = el('p', 'stay-who text-label-14', 'Check-in '); cin.appendChild(el('strong', null, row.checkin.trim())); stay.appendChild(cin); }
+      if (row.booked_by) stay.appendChild(labelled('Rezervoval(a)', row.booked_by));
+      if ((row.checkin || '').trim()) stay.appendChild(labelled('Check-in', row.checkin.trim()));
       var map = links.filter(function(l){ return MAP_URL.test(l.url); })[0];
       links = links.filter(function(l){ return l !== map; });
       if (links.length) { var box = el('div', 'links'); links.forEach(function(l){ box.appendChild(linkEl(l)); }); stay.appendChild(box); }
@@ -1228,32 +1264,30 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   }
   // tomorrow is a preview: one row with the place and the program's first line, opening the day in Plán
   function tomorrowRow(row){
-    var box = el('div', 'panel flush'), go = el('button', 'row-link tomorrow'); go.type = 'button';
+    var go = el('button', 'row-link tomorrow'); go.type = 'button';
     go.appendChild(el('span', 'tm-when text-label-12 caps', 'Zítra'));
     var txt = el('span', 'tm-text');
     txt.appendChild(el('strong', 'text-label-14', placeName(row.lok) || 'Místo zatím není určeno'));
     var prog = (row.prog || '').trim().split('\n')[0];
     if (prog) txt.appendChild(el('span', 'tm-prog text-copy-14', prog));
     go.appendChild(txt);
-    go.addEventListener('click', function(){ if (window.HT) window.HT.go('domu'); goToDay(row.id); });
-    box.appendChild(go);
-    return box;
+    go.addEventListener('click', function(){ window.HT.go('domu'); goToDay(row.id); });
+    return go;
   }
   function renderToday(){
     if (!todayEl || !rows.length) return;
     todayEl.innerHTML = '';
-    // no signal: say how old the data on screen is
-    if (offlineAt || !navigator.onLine) {
-      var off = el('p', 'offline text-label-14', 'Bez signálu'), at = staleLabel(offlineAt || loadedAt);
-      off.setAttribute('role', 'status');
-      if (at) { off.appendChild(document.createTextNode(' · data ' + at[0] + ' ')); off.appendChild(el('strong', null, at[1])); }
+    // no signal: say how old the data on screen is (that we're offline is already said by the pill above the nav)
+    var at = (offlineAt || !navigator.onLine) && staleLabel(offlineAt || loadedAt);
+    if (at) {
+      var off = el('p', 'offline text-label-14', 'data ' + at[0] + ' ');
+      off.setAttribute('role', 'status'); off.appendChild(el('strong', null, at[1]));
       todayEl.appendChild(off);
     }
-    var t = nowDate(); t.setHours(0,0,0,0);
-    var total = rows.length, diff = Math.round((START - t) / 864e5), n = 1 - diff;
+    var total = rows.length, diff = daysBetween(todayStart(), START), n = 1 - diff;
     if (diff > 0) {
       // before departure: what still needs sorting out
-      var open = rows.filter(function(r){ var k = stavKey(r.stav); return !isHomeDay(r) && k !== STATUSES[1] && k !== STATUSES[2]; });
+      var open = rows.filter(function(r){ var st = stavOf(r.stav); return !isHomeDay(r) && !(st && st.booked); });
       // the count and the countdown are on Plán; Dnes shows only what to act on
       if (!open.length) { var p = el('div', 'panel'); p.appendChild(el('p', 'text-copy-16', 'Ubytování máme na všechny dny.')); todayEl.appendChild(p); }
       if (open.length) todayEl.appendChild(dayCard(open[0], 'Nejbližší noc bez ubytování'));
@@ -1261,7 +1295,6 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       var pre = el('div', 'panel flush'), go = el('button', 'row-link text-label-16'); go.type = 'button';
       go.appendChild(el('strong', null, 'Před odletem')); go.appendChild(el('span', 'text-label-14', 'vízum, TDAC, pas, hotovost'));
       go.addEventListener('click', function(){
-        if (!window.HT) return;
         window.HT.go('prakticke');
         var bt = document.getElementById('beforeTrip'); if (bt) { bt.open = true; bt.scrollIntoView({block: 'start'}); }
       });
@@ -1269,7 +1302,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     } else if (n <= total) {
       var row = rows[n - 1], prev = n > 1 ? rows[n - 2] : null;
       var moving = prev && placeName(prev.lok) && placeName(row.lok) && placeName(prev.lok) !== placeName(row.lok);
-      todayEl.appendChild(dayCard(row, 'Dnes · den ' + n + zOf(total) + total, moving ? prev : null));
+      todayEl.appendChild(dayCard(row, 'Dnes, den ' + n + zOf(total) + total, moving ? prev : null));
       if (n < total) todayEl.appendChild(tomorrowRow(rows[n]));
     } else {
       var q = el('div', 'panel stats'), qh = el('h2', 'text-heading-24', 'Jsme doma! Díky za vzpomínky!'), qc = el('div', 'count');
@@ -1300,20 +1333,20 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       }
       for (var i = 0; i < 7; i++) {
         var day = new Date(w.start); day.setDate(day.getDate() + i);
-        var id = Math.round((day - START) / 864e5) + 1, row = rows[id - 1];
+        var id = daysBetween(START, day) + 1, row = rows[id - 1];
         // the day we leave Prague comes before day 1: shown with a plane, like the flight home
         if (!row && sameDay(day, FLIGHT_OUT)) {
           var out = el('span', 'cal-day text-label-13 tabular-nums', day.getDate()); out.setAttribute('data-mark', '✈'); out.title = 'Odlet z Prahy ' + OUT_TIME;
           out.appendChild(el('span', 'sr', ', ' + DAYS[day.getDay()] + ' ' + fmt(day) + ', odlet z Prahy')); grid.appendChild(out); continue;
         }
         if (!row) { var off = el('span', 'cal-day off'); off.setAttribute('aria-hidden', 'true'); grid.appendChild(off); continue; }
-        var home = isHomeDay(row), st = home ? '' : stavKey(row.stav), sc = STAV_CLASS[st] || '';
-        var b = el('button', 'cal-day text-label-13 tabular-nums ' + sc, day.getDate()); b.type = 'button';
+        var home = isHomeDay(row), st = home ? null : stavOf(row.stav);
+        var b = el('button', 'cal-day text-label-13 tabular-nums ' + (st ? st.cls : ''), day.getDate()); b.type = 'button';
         if (row.id <= A2_LAST) b.classList.add('a2');
         if (sameDay(day, today)) b.classList.add('today');
-        b.title = 'Den ' + row.id + (row.lok ? ', ' + placeName(row.lok) : '') + (sc ? ', ' + STAV_LABEL[sc] : '');
-        b.setAttribute('aria-label', DAYS[day.getDay()] + ' ' + fmt(day) + ', den ' + row.id + (row.lok ? ', ' + placeName(row.lok) : '') + ', ' + (home ? 'odlet domů' : st ? st.replace(/[.!].*$/,'') : 'bez stavu') + (row.id <= A2_LAST ? ', s A²' : ''));
-        if (sc) b.setAttribute('data-mark', STAV_MARK[sc]);
+        b.title = 'Den ' + row.id + (row.lok ? ', ' + placeName(row.lok) : '') + (st ? ', ' + st.label : '');
+        b.setAttribute('aria-label', DAYS[day.getDay()] + ' ' + fmt(day) + ', den ' + row.id + (row.lok ? ', ' + placeName(row.lok) : '') + ', ' + (home ? 'odlet domů' : st ? st.label : 'bez stavu') + (row.id <= A2_LAST ? ', s A²' : ''));
+        if (st) b.setAttribute('data-mark', st.mark);
         if (home) { b.setAttribute('data-mark', '✈'); b.title = 'Den ' + row.id + ', odlet domů'; }
         b.addEventListener('click', goToDay.bind(null, row.id));
         grid.appendChild(b);
@@ -1321,15 +1354,14 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     });
     cal.appendChild(grid);
     // how much accommodation is sorted, in the status colours of the days above
-    var nights = rows.filter(function(r){ return !isHomeDay(r); }), c = {}, total = nights.length;
-    STATUSES.forEach(function(st){ c[st] = 0; });
-    nights.forEach(function(r){ var k = stavKey(r.stav); if (k) c[k]++; });
-    var done = c[STATUSES[1]] + c[STATUSES[2]];
+    var nights = rows.filter(function(r){ return !isHomeDay(r); }), c = {}, done = 0, total = nights.length;
+    nights.forEach(function(r){ var st = stavOf(r.stav); if (st) { c[st.cls] = (c[st.cls] || 0) + 1; if (st.booked) done++; } });
     var bar = el('div', 'cal-bar'), meter = el('span', 'meter');
-    [2, 1, 0, 3].forEach(function(k){
-      var st = STATUSES[k], sc = STAV_CLASS[st];
-      if (!c[st]) return;
-      var i = el('i'); i.style.width = (c[st] / total * 100) + '%'; i.style.background = 'var(--' + sc + '-bg)'; i.title = STAV_LABEL[sc] + ': ' + c[st]; meter.appendChild(i);
+    // paid first, then booked, not booked, cancelled
+    [STAV[2], STAV[1], STAV[0], STAV[3]].forEach(function(st){
+      var n = c[st.cls];
+      if (!n) return;
+      var i = el('i'); i.style.width = (n / total * 100) + '%'; i.style.background = 'var(--' + st.cls + '-bg)'; i.title = st.label + ': ' + n; meter.appendChild(i);
     });
     bar.appendChild(meter);
     var left = total - done, note = el('span', 'text-label-12 tabular-nums');
@@ -1351,16 +1383,14 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     timeline.querySelectorAll('.seg[open]').forEach(function(o){ if (o !== seg) o.open = false; });
     seg.open = true;
   }
-  function setLok(list, value){
-    list.forEach(function(r){ r.lok = value; });
-    render();
-    write(list.map(function(r){ return r.id; }), {lok: value});
-  }
+  function setLok(list, value){ setAll(list, {lok: value}); render(); }
   var routeFoot = document.getElementById('routeFoot');
   var stopForm = document.getElementById('stopForm'), addStop = document.getElementById('addStop'),
       stopName = document.getElementById('stopName'), stopFrom = document.getElementById('stopFrom'), stopTo = document.getElementById('stopTo');
-  var editing = null; // the stop's rows while "Upravit zastávku" is open, else null
-  function closeStopForm(){ stopForm.hidden = true; editing = null; routeFoot.after(stopForm); if (needsRender && !busy()) { needsRender = false; render(); } else renderOverview(); }
+  var formStop = null; // the stop's rows while "Upravit zastávku" is open, else null
+  // put the form away, back under the list, ready for "+ Přidat zastávku"
+  function hideStopForm(){ stopForm.hidden = true; formStop = null; routeFoot.after(stopForm); }
+  function closeStopForm(){ hideStopForm(); if (!renderIfIdle()) renderOverview(); }
   // name/from/to prefill the form; rows = the stop being edited; anchor = where the form opens (default: under the list)
   function openStopForm(name, from, to, rowsOfStop, anchor){
     [stopFrom, stopTo].forEach(function(sel){
@@ -1371,7 +1401,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       });
     });
     stopFrom.value = from; stopTo.value = to;
-    stopName.value = name || ''; resetWarn(); editing = rowsOfStop || null; stopRemove.hidden = !editing;
+    stopName.value = name || ''; resetWarn(); formStop = rowsOfStop || null; stopRemove.hidden = !formStop;
     if (anchor) anchor.after(stopForm); else routeFoot.after(stopForm);
     stopForm.hidden = false; addStop.hidden = true; stopName.focus();
   }
@@ -1388,15 +1418,14 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   function resetWarn(){ stopWarn.hidden = true; stopSave.textContent = 'Uložit'; overwriteOk = null; stopRemove.textContent = 'Odebrat zastávku'; removeOk = false; }
   // removing the stop needs a second tap on "Ano, odebrat"
   stopRemove.addEventListener('click', function(){
-    var list = editing;
+    var list = formStop;
     if (!list) return;
     if (!removeOk) {
-      var a0 = dateOf(list[0]), b0 = dateOf(list[list.length - 1]);
-      stopWarn.textContent = 'Odebrat zastávku ' + placeName(list[0].lok) + ' (' + (list.length > 1 ? fmt(a0) + ' – ' + fmt(b0) : fmt(a0)) + ')? U těchto dní se smaže jen místo, program a ubytování zůstanou.';
+      stopWarn.textContent = 'Odebrat zastávku ' + placeName(list[0].lok) + ' (' + rangeLabel(list) + ')? U těchto dní se smaže jen místo, program a ubytování zůstanou.';
       stopWarn.hidden = false; stopRemove.textContent = 'Ano, odebrat'; removeOk = true;
       return;
     }
-    resetWarn(); stopForm.hidden = true; editing = null; routeFoot.after(stopForm);
+    resetWarn(); hideStopForm();
     setLok(list, '');
   });
   ['input', 'change'].forEach(function(ev){ stopForm.addEventListener(ev, resetWarn); });
@@ -1405,12 +1434,11 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     var name = placeName(stopName.value), from = +stopFrom.value, to = +stopTo.value;
     if (!name) return;
     var hit = segments().filter(function(sg){
-      if (editing && sg.rows[0] === editing[0]) return false; // the stop being edited is not "someone else's" place
+      if (formStop && sg.rows[0] === formStop[0]) return false; // the stop being edited is not "someone else's" place
       return sg.name && sg.name !== name && sg.rows.some(function(r){ return r.id >= from && r.id <= to; });
     }).map(function(sg){
       var inRange = sg.rows.filter(function(r){ return r.id >= from && r.id <= to; });
-      var a = dateOf(inRange[0]), b = dateOf(inRange[inRange.length - 1]);
-      return sg.name + ' (' + (inRange.length > 1 ? fmt(a) + ' – ' + fmt(b) : fmt(a)) + ')';
+      return sg.name + ' (' + rangeLabel(inRange) + ')';
     });
     var key = name + '|' + from + '|' + to;
     if (hit.length && overwriteOk !== key) {
@@ -1420,8 +1448,8 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     }
     resetWarn();
     // editing a stop: days it no longer covers lose its name
-    var dropped = editing ? editing.filter(function(r){ return r.id < from || r.id > to; }) : [];
-    stopForm.hidden = true; editing = null; routeFoot.after(stopForm);
+    var dropped = formStop ? formStop.filter(function(r){ return r.id < from || r.id > to; }) : [];
+    hideStopForm();
     if (dropped.length) setLok(dropped, '');
     setLok(rows.filter(function(r){ return r.id >= from && r.id <= to; }), name);
   });
@@ -1446,7 +1474,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       var prog = (row.prog || '').trim(), notes = (row.notes || '').trim(), co = (row.checkout || '').trim();
       body.appendChild(el('p', 'prog text-copy-16 pre' + (prog ? '' : ' muted'), prog || 'Bez programu'));
       if (notes) body.appendChild(el('p', 'notes text-copy-14 pre', notes));
-      if (last && co) { var p = el('p', 'stay-who text-label-14', 'Check-out '); p.appendChild(el('strong', null, co)); body.appendChild(p); }
+      if (last && co) body.appendChild(labelled('Check-out', co));
     }, function(){
       start();
       var f = editable(body, 'prog text-copy-16', row, 'prog', 'Program dne…', null, 'Program, ' + dayName, true);
@@ -1471,28 +1499,31 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   function stayBox(list, label){
     var stay = el('div', 'day-stay'), row = list[0];
     function head(){ var h = el('div', 'stay-top'); h.appendChild(el('span', 'lbl text-label-13', 'Ubytování')); stay.appendChild(h); return h; }
-    function who(text, value){ var p = el('p', 'stay-who text-label-14', text + ' '); p.appendChild(el('strong', null, value)); stay.appendChild(p); }
     var lf = null;
     editCard(stay, 'Upravit ubytování, ' + label, function(){
       stay.innerHTML = '';
-      var st = stavKey(row.stav), h = head(), links = parseLinks(stopLinks(list));
-      h.appendChild(st ? stavPill(STAV_CLASS[st]) : el('span', 'stay-who text-label-14', 'Bez stavu'));
+      var st = stavOf(row.stav), h = head(), links = parseLinks(stopLinks(list));
+      h.appendChild(st ? stavPill(st) : el('span', 'stay-who text-label-14', 'Bez stavu'));
       if (links.length) { var box = el('div', 'links'); links.forEach(function(l){ box.appendChild(linkEl(l)); }); stay.appendChild(box); }
-      if ((row.checkin || '').trim()) who('Check-in', row.checkin.trim());
-      if (row.booked_by) who('Rezervoval(a)', row.booked_by);
+      if ((row.checkin || '').trim()) stay.appendChild(labelled('Check-in', row.checkin.trim()));
+      if (row.booked_by) stay.appendChild(labelled('Rezervoval(a)', row.booked_by));
     }, function(){
       stay.innerHTML = '';
       var h = head();
-      var stavSel = makeSelect(STATUSES, stavKey(row.stav), function(v){ return STAV_CLASS[v] || ''; }, function(v){ list.forEach(function(r){ r.stav = v; }); write(ids(list), {stav: v}); renderOverview(); }, 'Stav ubytování, ' + label, 'Stav?', function(o){ return STAV_LABEL[STAV_CLASS[o]] || o; });
+      var stavSel = el('select'); stavSel.setAttribute('aria-label', 'Stav ubytování, ' + label);
+      var none = el('option', null, 'Stav?'); none.value = ''; stavSel.appendChild(none);
+      STAV.forEach(function(st){ var o = el('option', null, st.label); o.value = st.value; stavSel.appendChild(o); });
+      var cur = stavOf(row.stav); stavSel.value = cur ? cur.value : '';
       var pick = el('span', 'stav-pick'); pick.appendChild(stavSel);
       function syncFace(){
-        var sc = STAV_CLASS[stavSel.value] || '', old = pick.querySelector('.face');
+        var st = stavOf(stavSel.value), sc = st ? st.cls : '', old = pick.querySelector('.face');
+        stavSel.className = 'fit text-button-14 ' + sc;
         if (old) old.remove();
         pick.className = 'stav-pick' + (sc ? ' has-face ' + sc : '');
         if (sc) pick.insertBefore(faceEl(sc), stavSel);
         if (stavSel.isConnected) fitSelect(stavSel);
       }
-      stavSel.addEventListener('change', syncFace);
+      stavSel.addEventListener('change', function(){ syncFace(); setAll(list, {stav: stavSel.value}); renderOverview(); });
       h.appendChild(pick); syncFace();
       lf = linkFields(stopLinks(list)); stay.appendChild(lf.el);
       var ci = el('div', 'row ci'); ci.appendChild(el('span', 'lbl text-label-13', 'Check-in'));
@@ -1505,23 +1536,24 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       return {host: stay, focus: stavSel, commit: function(){
         var v = lf.value();
         if (v === null) return false;
-        if (list.some(function(r){ return (r.links || '') !== v; })) { list.forEach(function(r){ r.links = v; }); write(ids(list), {links: v}); renderOverview(); }
+        if (list.some(function(r){ return (r.links || '') !== v; })) { setAll(list, {links: v}); renderOverview(); }
       }};
     });
     return stay;
   }
   // Trasa: one list, the flights as the first and last rows, every stop a row that opens into its days
+  // kind 'out': the flight there (PRG → BKK, landing icon); 'home': the flight back
   function flightRow(kind){
     // both rows show when the plane takes off: from Prague, then from Bangkok
-    var d = kind === 'land' ? FLIGHT_OUT : dateOf(rows[rows.length - 1]);
+    var d = kind === 'out' ? FLIGHT_OUT : dateOf(rows[rows.length - 1]);
     var row = el('div', 'rt-row flight'), mark = el('span', 'rt-mark'), plane = el('span', 'rt-plane');
-    plane.innerHTML = kind === 'land' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.157 11.81l4.83 1.295a2 2 0 1 1 -1.036 3.863l-14.489 -3.882l-1.345 -6.572l2.898 .776l1.414 2.45l2.898 .776l-.12 -7.279l2.898 .777l2.052 7.797"/><path d="M3 21h18"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.639 10.258l4.83 -1.294a2 2 0 1 1 1.035 3.863l-14.489 3.883l-4.45 -5.02l2.897 -.776l2.45 1.414l2.897 -.776l-3.743 -6.244l2.898 -.777l5.675 5.727"/><path d="M3 21h18"/></svg>';
+    plane.innerHTML = kind === 'out' ? '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15.157 11.81l4.83 1.295a2 2 0 1 1 -1.036 3.863l-14.489 -3.882l-1.345 -6.572l2.898 .776l1.414 2.45l2.898 .776l-.12 -7.279l2.898 .777l2.052 7.797"/><path d="M3 21h18"/></svg>' : '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.639 10.258l4.83 -1.294a2 2 0 1 1 1.035 3.863l-14.489 3.883l-4.45 -5.02l2.897 -.776l2.45 1.414l2.897 -.776l-3.743 -6.244l2.898 -.777l5.675 5.727"/><path d="M3 21h18"/></svg>';
     mark.appendChild(plane); row.appendChild(mark);
     var name = el('span', 'rt-name text-label-14');
-    name.appendChild(el('span', 'sr', kind === 'land' ? 'Let tam, ' : 'Let domů, '));
-    name.appendChild(document.createTextNode(kind === 'land' ? 'PRG → BKK' : 'BKK → PRG'));
+    name.appendChild(el('span', 'sr', kind === 'out' ? 'Let tam, ' : 'Let domů, '));
+    name.appendChild(document.createTextNode(kind === 'out' ? 'PRG → BKK' : 'BKK → PRG'));
     row.appendChild(name);
-    row.appendChild(el('span', 'rt-dates text-label-13 tabular-nums', fmt(d) + ' · ' + (kind === 'land' ? OUT_TIME : HOME_TIME)));
+    row.appendChild(el('span', 'rt-dates text-label-13 tabular-nums', fmt(d) + ' v\u00a0' + (kind === 'out' ? OUT_TIME : HOME_TIME)));
     row.appendChild(el('span', 'rt-len'));
     return row;
   }
@@ -1529,8 +1561,8 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     closeEditing = editingEl = null; // the cards are rebuilt, so no card is being edited any more
     renderOverview();
     timeline.innerHTML = '';
-    if (rows.length) timeline.appendChild(flightRow('land'));
-    var today = nowDate(); today.setHours(0,0,0,0);
+    if (rows.length) timeline.appendChild(flightRow('out'));
+    var today = todayStart();
     segments().forEach(function(s, i){
       var di = -1; s.rows.forEach(function(r, ri){ if (sameDay(dateOf(r), today)) di = ri; });
       var past = dateOf(s.rows[s.rows.length - 1]) < today;
@@ -1554,8 +1586,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       var nm = el('span', 'rt-name text-label-14', s.name || 'Bez místa');
       if (di >= 0) nm.appendChild(el('span', 'rt-here text-label-12', 'Den ' + (di + 1) + zOf(s.rows.length) + s.rows.length));
       head.appendChild(nm);
-      var a = dateOf(s.rows[0]), b = dateOf(s.rows[s.rows.length - 1]);
-      head.appendChild(el('span', 'rt-dates text-label-13 tabular-nums', s.rows.length > 1 ? fmt(a) + ' – ' + fmt(b) : fmt(a)));
+      head.appendChild(el('span', 'rt-dates text-label-13 tabular-nums', rangeLabel(s.rows)));
       head.appendChild(el('span', 'rt-len text-label-12 tabular-nums', s.rows.length + ' ' + dny(s.rows.length)));
       seg.appendChild(head);
       var days = el('div', 'days'), tools = el('div', 'seg-tools');
@@ -1569,7 +1600,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       seg.appendChild(days);
       timeline.appendChild(seg);
     });
-    if (rows.length) timeline.appendChild(flightRow('takeoff'));
+    if (rows.length) timeline.appendChild(flightRow('home'));
     fitAll();
     markHere();
   }
@@ -1589,15 +1620,18 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     console.assert(stopLinks([{links: 'A | https://a.cz'}, {links: 'A | https://a.cz\nB | https://b.cz'}]) === 'A | https://a.cz\nB | https://b.cz', 'links: a stop shows all its days\' links once');
     console.assert(JSON.stringify(mergeFailed([{ids: [5], patch: {prog: 'A'}}, {ids: [5], patch: {prog: 'AB'}}, {ids: [6, 7], patch: {links: 'x'}}])) ===
       JSON.stringify([{ids: [5], patch: {prog: 'AB'}}, {ids: [6, 7], patch: {links: 'x'}}]), 'offline: the later edit of a field wins');
+    console.assert(stavOf('Zrušené!').cls === 's-x' && stavOf('rezervováno.').booked && !stavOf('Nerezervováno.').booked && !stavOf('něco'), 'status: older saved variants map to the right status');
     console.log('selftest done');
   }
+  // a render held back while someone was editing, done once they've stopped
+  function renderIfIdle(){ if (!needsRender || busy()) return false; needsRender = false; render(); return true; }
   // true while a re-render would throw away something the user is in the middle of
   function busy(){
     var a = document.activeElement;
     return pending > 0 || Object.keys(timers).length > 0 || !stopForm.hidden || !!editingEl ||
       !!(a && (a.isContentEditable || /^(TEXTAREA|SELECT|INPUT)$/.test(a.tagName)));
   }
-  // H: several updates in a row (e.g. a whole stop) cost one re-render
+  // several updates in a row (e.g. a whole stop) cost one re-render
   function scheduleRender(){
     if (renderQueued) return;
     renderQueued = true;
@@ -1606,13 +1640,12 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       if (busy()) { needsRender = true; renderOverview(); } else { needsRender = false; render(); }
     });
   }
-  // D: update rows in place so open fields keep pointing at the live object; never overwrite text still waiting to be saved
+  // update rows in place so open fields keep pointing at the live object; never overwrite text still waiting to be saved
   function applyRow(n){
     var row = rows.filter(function(r){ return r.id === n.id; })[0];
     if (!row) return;
     Object.keys(n).forEach(function(col){ if (!timers[n.id + ':' + col]) row[col] = n[col]; });
   }
-  // I: catch up on anything missed while offline or asleep
   // the last loaded itinerary is kept on the phone for offline use
   function saveCache(){ try { localStorage.setItem('ht-days', JSON.stringify(rows)); } catch (e) {} }
   var loadedAt = null, offlineAt = null;
@@ -1636,9 +1669,9 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     setSave('Offline – poslední uložená verze', true); showRetry(retryLoad);
     return true;
   }
-  // how old the data is, for "Bez signálu · data z 7:42" / "data ze včera 21:10" / "data z 20. 2. 7:42".
+  // how old the data is, for "data z 7:42" / "data ze včera 21:10" / "data z 20. 2. 7:42".
   // ts = when it was last loaded from the server (ms), -1 = a saved copy of unknown age, null = unknown.
-  // Returns [preposition, bold part], or null to show just "Bez signálu"
+  // Returns [preposition, bold part], or null to show nothing
   function staleLabel(ts){
     if (!ts || ts < 0) return null;
     var d = new Date(ts), now = nowDate(), y = new Date(now); y.setDate(now.getDate() - 1);
@@ -1647,8 +1680,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     if (sameDay(d, y)) return ['ze', 'včera ' + time];
     return ['z', fmt(d) + ' ' + time];
   }
-  function failLoad(err){
-    console.error('Supabase load failed:', err);
+  function failLoad(){
     if (showCached()) return;
     setSave('Data se nepodařilo načíst', true); showRetry(retryLoad);
     document.querySelectorAll('.skel').forEach(function(k){ k.style.animation = 'none'; });
@@ -1657,7 +1689,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   function refetch(force){
     if (!force && loadedAt && Date.now() - loadedAt < 10000) return Promise.resolve(false);
     return api('GET', '?select=*&order=id').then(function(data){
-      // started without signal and nothing saved on the phone: this is the first data we get
+      // nothing on screen yet (first load with nothing saved on the phone, or started without signal)
       if (!rows.length) { applyPending(data); show(data); } else { data.forEach(applyRow); applyPending(rows); scheduleRender(); }
       saveCache(); markLoaded(); goLive();
       return true;
@@ -1692,11 +1724,10 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   // the days saved on the phone show at once (no waiting on weak signal); the server's version replaces them
   var cached = readCache();
   if (cached) { applyPending(cached); show(cached); }
-  api('GET', '?select=*&order=id').then(function(data){
-    applyPending(data); markLoaded();
-    if (cached) { data.forEach(applyRow); scheduleRender(); } else show(data);
-    saveCache(); toastEl.classList.add('off'); resendFailed(); goLive();
-  }, failLoad);
+  refetch(true).then(function(ok){
+    if (!ok) return failLoad();
+    toastEl.classList.add('off'); resendFailed();
+  });
   // back on screen: redraw first (a new day may have started, even without signal), then ask for news
   document.addEventListener('visibilitychange', function(){ if (document.visibilityState === 'visible') { if (rows.length) renderOverview(); refetch(); } });
 })();
