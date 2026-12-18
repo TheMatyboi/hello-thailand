@@ -62,9 +62,11 @@
 /* Geist from Google Fonts (v5, weights 400–600), latin + latin-ext (Czech letters) only */
 @font-face{font-family:'Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/geist-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Thai script (Slovník): Noto Sans Thai Looped, the looped style Thai signs and menus use; only Thai letters come from it */
+@font-face{font-family:'Noto Sans Thai Looped';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/noto-sans-thai-looped.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 /* Geist typography scale — values measured from https://vercel.com/geist/typography */
 :root {
-  --font-geist-sans: "Geist Variable", "Geist", "GeistSans", ui-sans-serif, system-ui, sans-serif;
+  --font-geist-sans: "Geist Variable", "Geist", "GeistSans", "Noto Sans Thai Looped", ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -151,9 +153,12 @@ body[data-screen="slovnik"] .hero::after{display:none}
 .panel-head h2{margin:0}
 /* Trasa: a vertical route, one compact row per stop, flights as the first and last rows */
 .route{position:relative;display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.route{--route-line:color-mix(in srgb,var(--muted) 45%,var(--surface))}
-.route::before{content:"";position:absolute;left:15px;top:20px;bottom:20px;width:2px;background:var(--route-line)}
-.rt-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto 52px;align-items:center;column-gap:10px;min-height:40px;padding-right:4px;border-radius:8px;color:var(--ink);text-decoration:none}
+.route{--route-line:color-mix(in srgb,var(--muted) 45%,var(--surface));--route-done:var(--ink)}
+/* during the trip the line is solid up to the current stop (--here, set by JS) and light ahead */
+.route::before{content:"";position:absolute;left:15px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--route-done) var(--here,0px),var(--route-line) var(--here,0px))}
+.seg.past{--route-line:var(--route-done)}
+.seg.here[open] > summary.rt-row::before{background:var(--route-done)}
+.rt-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto 56px;align-items:center;column-gap:10px;min-height:40px;padding-right:4px;border-radius:8px;color:var(--ink);text-decoration:none}
 .rt-mark{position:relative;z-index:1;display:grid;place-items:center}
 .rt-dot{box-sizing:border-box;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--surface)}
 .seg.free .rt-dot{background:var(--surface);border:2px solid var(--muted)}
@@ -163,9 +168,16 @@ body[data-screen="slovnik"] .hero::after{display:none}
 .rt-row.flight .rt-name{color:var(--accent);letter-spacing:.04em}
 .seg.free .rt-name{font-weight:400;color:var(--muted)}
 .rt-dates{color:var(--muted);white-space:nowrap}
-.rt-len{justify-self:end;padding:1px 8px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-weight:600;white-space:nowrap}
+.rt-len{justify-self:stretch;text-align:center;padding:1px 0;border-radius:6px;background:var(--surface-2);color:var(--muted);font-weight:600;white-space:nowrap}
 .seg[open] .rt-len{background:var(--surface)}
 .rt-len:empty{display:none}
+/* the stop we're at: blue row, ringed dot, which day of the stop it is (#timeline outranks the open and hover backgrounds) */
+#timeline .seg.here > summary.rt-row{min-height:52px;background:var(--accent-soft)}
+.seg.here .rt-dot{width:16px;height:16px;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 0 5px var(--accent)}
+.seg.here .rt-name{font-weight:700}
+.rt-here{display:block;color:var(--accent);font-weight:600}
+.seg.here .rt-dates{color:var(--ink)}
+.seg.here .rt-len{background:var(--surface);color:var(--accent)}
 /* screen-reader-only text */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* overview of unplanned days + the add button, together on the right */
@@ -259,7 +271,7 @@ summary.rt-row:hover,.seg[open] > summary.rt-row{background:var(--surface-2)}
 /* day and accommodation cards read as text; tapping one (the whole card is a button) turns it into fields */
 .day,.day-stay{position:relative}
 .card-hit{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;transition:background .15s}
-.card-hit::after{content:"";position:absolute;bottom:14px;right:14px;width:16px;height:16px;background:var(--muted);-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center/contain no-repeat}
+.card-hit::after{content:"";position:absolute;bottom:14px;right:14px;width:16px;height:16px;background:var(--muted);opacity:.4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (hover:hover){ .card-hit:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)} }
 .card-hit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .day-stay .links a{position:relative;z-index:1}
@@ -289,13 +301,10 @@ summary.rt-row:hover,.seg[open] > summary.rt-row{background:var(--surface-2)}
 .stop-warn{margin:0;padding:10px 12px;border-radius:10px;background:color-mix(in srgb,var(--danger) 8%,var(--surface-2));color:var(--danger)}
 .stop-warn[hidden]{display:none}
 
-.day{--surface-2:var(--surface);display:grid;grid-template-columns:52px 1fr;background:var(--well);border-radius:10px;overflow:hidden}
-.when{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:20px 6px;text-align:center}
+.day{--surface-2:var(--surface);display:grid;background:var(--well);border-radius:10px;overflow:hidden}
+.when{display:flex;align-items:center;gap:8px;padding:12px 16px 0}
 .when .dw{color:var(--danger)}
-.when .dmon{color:var(--muted)}
-.when .tag{margin-top:8px}
-.body{padding:18px 16px 20px 2px;min-width:0;display:flex;flex-direction:column;gap:12px}
-.top{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
+.body{padding:6px 16px 14px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .tag{border-radius:6px;padding:1px 8px}
 .tag.a2{background:var(--a2-bg);color:var(--a2-ink)}
 .tag.now{background:var(--accent);color:var(--on-accent)}
@@ -324,13 +333,9 @@ select.fit{field-sizing:content;min-width:0}
 select option{background:var(--surface);color:var(--ink)}
 
 /* ---------- faq ---------- */
-.faq{margin:48px 0 0}
-.faq details{background:var(--surface);border:1px solid var(--line);border-radius:12px;margin-bottom:8px;box-shadow:var(--shadow)}
-.faq summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:12px;min-height:52px;padding:14px 18px}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";margin-left:auto;font-size:20px;line-height:1;color:var(--muted)}
-.faq details[open] summary::after{content:"−"}
-.faq .a{padding:0 18px 18px;color:var(--ink)}
+.info .faq-title{margin:0;padding:16px 16px 6px}
+.fold summary h3{margin:0;font-size:15px;font-weight:500}
+.faq .a{padding:0 16px 16px;color:var(--ink)}
 .faq .a p{margin:0 0 8px}
 .faq .a p:last-child{margin-bottom:0}
 .faq .ui{color:var(--accent)}
@@ -371,11 +376,9 @@ select option{background:var(--surface);color:var(--ink)}
   .hero h1{font:600 40px/48px var(--font-geist-sans);letter-spacing:-2.4px}
   .overview{grid-template-columns:1.35fr 1fr}
   .panel{padding:24px}
-  .day{grid-template-columns:84px 1fr}
-  .body{padding:20px 24px 22px 4px}
+  .when{padding:16px 24px 0}
+  .body{padding:6px 24px 18px}
   .lbl{min-width:82px;width:auto}
-  .faq summary{padding:18px 22px}
-  .faq .a{padding:0 22px 20px}
 }
 /* phones: 16px in fields people type into or pick from, otherwise iPhone Safari zooms the page */
 .stop-form input,.stop-form select,.day-stay select,.link-row input{font-size:16px}
@@ -405,18 +408,18 @@ select option{background:var(--surface);color:var(--ink)}
 .nav::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:28px;background:linear-gradient(to top,var(--page),color-mix(in srgb,var(--page) 0%,transparent));pointer-events:none}
 /* tuned for iPhone 15 Pro (393px): four equal tabs, every label on one line. On narrower screens a label
    may wrap; icons are top-aligned so they stay in one row either way */
-.nav-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;max-width:520px;margin:6px 12px 8px;padding:3px;border-radius:14px;background:var(--surface-2)}
+.nav-in{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:2px;max-width:520px;margin:6px 12px 8px;padding:3px;border-radius:14px;background:var(--surface-2);position:relative}
+/* one white pill under the current tab; it glides to the new tab on a switch. Placed by JS (--pill-x, --pill-w)
+   from the tab's own box, so it fits both the equal phone tabs and the text-wide desktop tabs */
+.nav-in::before{content:"";position:absolute;top:3px;bottom:3px;left:0;width:var(--pill-w,0px);transform:translate3d(var(--pill-x,0px),0,0);will-change:transform;border-radius:11px;background:var(--page);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+/* transform only, so the glide runs on the GPU and stays smooth while the new screen renders. The phone tabs are
+   equal, so only the desktop tabs (different widths) also animate the width */
+.nav-in.glide::before{transition:transform .4s cubic-bezier(.32,.72,0,1)}
+@media (min-width:760px){ .nav-in.glide::before{transition:transform .4s cubic-bezier(.32,.72,0,1),width .4s cubic-bezier(.32,.72,0,1)} }
 @media (min-width:545px){ .nav-in{margin:6px auto 8px} }
-.nav a{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:50px;padding:6px 4px 4px;border-radius:11px;color:var(--muted);text-decoration:none;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.nav a{min-width:0;text-align:center;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;gap:2px;min-height:50px;padding:6px 4px 4px;border-radius:11px;color:var(--muted);text-decoration:none;-webkit-tap-highlight-color:transparent;position:relative;transition:color .3s cubic-bezier(.32,.72,0,1)}
 .nav svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.nav a[aria-current="page"]{background:var(--page);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
-/* phone bar: the current screen shows a dot instead of its name (the name stays in place, invisible, for screen
-   readers and so nothing shifts); the desktop tabs keep their names */
-@media (max-width:759px){
-  .nav a span{position:relative}
-  .nav a[aria-current="page"] span{color:transparent}
-  .nav a[aria-current="page"] span::after{content:"";position:absolute;left:50%;top:50%;width:5px;height:5px;margin:-2.5px 0 0 -2.5px;border-radius:50%;background:var(--ink)}
-}
+.nav a[aria-current="page"]{color:var(--ink)}
 body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 /* the save toast floats in front of the bar (z-index 30 over 20), just above its tabs */
 .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
@@ -448,6 +451,15 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .row-link span{color:var(--muted);text-align:right}
 .row-link span::after{content:"›";margin-left:8px}
 .panel.flush{padding:0}
+/* Dnes: tomorrow as one quiet row */
+.tomorrow{justify-content:flex-start;min-height:56px;padding:8px 16px}
+.tomorrow span{text-align:left}
+.tomorrow span::after{content:none}
+.tomorrow::after{content:"›";margin-left:auto;color:var(--muted)}
+.tm-when{flex:none;color:var(--muted);letter-spacing:.06em}
+.tm-text{flex:1;min-width:0;display:flex;flex-direction:column}
+.tm-text strong{color:var(--ink)}
+.tm-prog{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .navigate{display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:10px;background:var(--accent);color:var(--on-accent);text-decoration:none}
 .navigate::before{content:"";width:20px;height:20px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'/%3E%3Cpath d='M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M9 11a3 3 0 1 0 6 0a3 3 0 0 0 -6 0'/%3E%3Cpath d='M17.657 16.657l-4.243 4.243a2 2 0 0 1 -2.827 0l-4.244 -4.243a8 8 0 1 1 11.314 0z'/%3E%3C/svg%3E") center/contain no-repeat}
 .today-stay .lbl{width:auto}
@@ -477,7 +489,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .dict-search::placeholder{color:var(--muted)}
 .dict-group{margin:0 0 24px}
 .dict-group:last-child{margin-bottom:0}
-.pron{margin:-8px 0 12px;color:var(--muted)}
+.pron{margin:-8px 0 8px;color:var(--muted)}
 .pron summary{display:inline-flex;align-items:center;min-height:40px;color:var(--accent);cursor:pointer;list-style:none}
 .pron summary::-webkit-details-marker{display:none}
 .pron summary::after{content:"▾";margin-left:6px}
@@ -511,14 +523,15 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .phrase.full{grid-column:span 12}
 .phrase.half{grid-column:span 6}
 .phrase.third{grid-column:span 4;padding:12px}
-.phrase.num{grid-column:span 3;padding:10px 12px}
-.phrase.num .th{font-size:22px}
+.phrase.num{grid-column:span 3;padding:10px 8px}
+/* a number is one word: keep it on one line, scaled so the longest (สิบเอ็ด, ห้าร้อย) fits a quarter of a phone */
+.phrase.num .th{font-size:clamp(16px,5.2vw,22px);white-space:nowrap;overflow-wrap:normal}
 .phrase.em{border-color:var(--danger);box-shadow:inset 0 0 0 1px var(--danger)}
 .phrase.em .cs,.phrase.em .rom{color:var(--danger)}
 .phrase.em .th{font-size:32px}
 .phrase .cs{color:var(--muted)}
 .phrase .th{font-size:24px;line-height:1.6;color:var(--ink)}
-.phrase .rom{color:var(--ink)}
+.phrase .rom{color:var(--ink);font-size:15px;font-weight:600}
 .dict-empty{margin:0;color:var(--muted)}
 
 /* Průvodce */
@@ -533,13 +546,13 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .info .fold summary h2{margin:0;font-size:15px;font-weight:500}
 .fold .facts{margin:0 16px 16px}
 .facts a{color:var(--accent);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px;overflow-wrap:anywhere}
-.call{display:flex;align-items:center;justify-content:space-between;min-height:48px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
+.call{display:flex;align-items:center;min-height:48px;color:var(--ink);text-decoration:none;border-top:1px solid var(--line)}
 .call:first-of-type{border-top:0}
-.call{gap:12px}
-.call b{color:var(--accent);white-space:nowrap}
-/* which language the line speaks, next to the number */
-.call .lang{margin-left:auto;flex:none;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em}
-.call .lang + b{margin-left:-4px}
+.call{gap:4px 12px;flex-wrap:wrap;padding:8px 0}
+.call > span:first-child{white-space:nowrap}
+.call b{margin-left:auto;color:var(--accent);white-space:nowrap}
+/* which language the line speaks, next to its name; the number keeps the right edge (and wraps there when long) */
+.call .lang{margin-left:-4px;flex:none;padding:1px 6px;border-radius:6px;background:var(--surface-2);color:var(--muted);font-size:11px;line-height:16px;font-weight:600;letter-spacing:.04em}
 .facts{margin:0;padding-left:18px;display:grid;gap:8px}
 /* the embassy's address: a second line under its number, opens the map */
 .call-sub{display:flex;align-items:flex-start;gap:8px;margin-top:-6px;padding:0 0 12px;color:var(--muted);text-decoration:none}
@@ -578,6 +591,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .phrase.third{grid-column:span 4}
   .phrase.num{grid-column:span 3}
   .fold summary{padding:0 20px}
+  .info .faq-title{padding:20px 20px 6px}
+  .faq .a{padding:0 20px 20px}
   .fold .facts{margin:0 20px 20px}
   .checked{margin:-4px 20px 20px}
 }
@@ -589,6 +604,13 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 /* fields you type in: on focus they turn white with a thin ink ring (no blue box), the same black-and-white
    language as the selected avatar. Placed after the rule above so it replaces the blue outline for these */
+/* press feedback: tappable cards and rows give a little when pressed */
+.phrase,.row-link,.day,.day-stay{transition:transform .12s ease-out}
+.phrase:active,.row-link:active,.day:not(.editing):has(> .card-hit:active),.day-stay:not(.editing):has(> .card-hit:active){transform:scale(.98)}
+/* what a <details> opens slides in instead of popping */
+@keyframes reveal{from{opacity:0;transform:translateY(-4px)}}
+.pron[open] > p,.fold[open] > :not(summary),.seg[open] > .days{animation:reveal .2s ease-out}
+@media (prefers-reduced-motion:reduce){.phrase,.row-link,.day,.day-stay,.nav a,.nav-in.glide::before{transition:none}.phrase:active,.row-link:active,.day:has(> .card-hit:active),.day-stay:has(> .card-hit:active){transform:none}.pron[open] > p,.fold[open] > :not(summary),.seg[open] > .days{animation:none}}
 .stop-form input:focus,.stop-form select:focus,.dict-search:focus,.link-row input:focus,.convert input:focus{border-color:var(--muted);box-shadow:0 0 0 3px color-mix(in srgb,var(--muted) 30%,transparent);outline:none}
 [contenteditable]:focus{background:var(--surface);box-shadow:0 0 0 1px var(--muted),0 0 0 4px color-mix(in srgb,var(--muted) 25%,transparent);outline:none}
 </style>
@@ -646,10 +668,9 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 
 <section class="screen" data-screen="slovnik" id="screen-slovnik" tabindex="-1" hidden>
   <header class="sec-head"><h2 class="text-heading-32">Slovník</h2></header>
-  <p class="lead text-copy-14">Ťukněte na frázi a ukažte ji na celé obrazovce.</p>
-  <details class="pron text-copy-14"><summary>Jak číst výslovnost</summary><p>Výslovnost je přepsaná česky a jen orientačně, bez tónů. Písmena kh, ph a th jsou k, p a t s lehkým výdechem. Na konec věty muži dodávají <strong>khráp</strong> (ครับ), ženy <strong>khá</strong> (ค่ะ).</p></details>
+  <details class="pron text-copy-14"><summary>Jak číst výslovnost</summary><p>Výslovnost je přepsaná česky a jen orientačně, bez tónů. Písmena kh, ph a th jsou k, p a t s lehkým výdechem. Na konec věty muži dodávají <strong>khráp</strong> (ครับ), ženy <strong>khá</strong> (ค่ะ). Stejná slova znamenají i „ano“.</p><p>Otázku pozná Thajec podle <strong>maj</strong> (ไหม) na konci, hlas při ní nestoupá. Čísla končící jedničkou (11, 21, 31…) končí na <strong>et</strong>: 21 je <strong>jí sip et</strong>.</p></details>
   <div class="dict-bar" id="dictBar">
-    <input type="search" class="dict-search text-copy-16" id="dictSearch" placeholder="Hledat česky nebo thajsky…" aria-label="Hledat ve slovníku" autocomplete="off">
+    <input type="search" class="dict-search text-copy-16" id="dictSearch" placeholder="Hledejte, ťukněte a ukažte" aria-label="Hledat ve slovníku" autocomplete="off">
     <nav class="dict-jump" id="dictJump" aria-label="Sekce slovníku"></nav>
   </div>
   <div id="dict"></div>
@@ -686,7 +707,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
         <li><strong>Pas:</strong> musí platit ještě víc než 6 měsíců ode dne příletu.</li>
         <li><strong>Hotovost:</strong> mějte u sebe 20 000 ฿ na osobu (nebo totéž v jiné hlavní měně). Úředník ji může chtít vidět.</li>
         <li><strong>Turistický poplatek 300 ฿:</strong> zatím se nevybírá, před odletem ověřte.</li>
-        <li><strong>Pojištění:</strong> cestovní pojištění a kopie dokladů v telefonu.</li>
+        <li><strong>Pojištění:</strong> cestovní pojištění a kopie dokladů v telefonu. Uložte si i číslo asistenční služby pojišťovny, voláte ho jako první, když se něco stane.</li>
       </ul>
       <p class="checked text-label-12">Ověřeno 11/2026 na <a href="https://mzv.gov.cz/jnp/cz/encyklopedie_statu/asie/thajsko/cestovani/visa.html" target="_blank" rel="noopener">mzv.gov.cz</a></p>
     </details>
@@ -695,9 +716,10 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       <ul class="facts text-copy-16">
         <li><strong>Měna:</strong> thajský baht (THB, ฿).</li>
         <li><strong>Hotovost:</strong> na ostrovech se platí hlavně hotově.</li>
-        <li><strong>Bankomaty:</strong> za výběr si berou kolem 220 ฿, takže vybírejte víc najednou.</li>
+        <li><strong>Bankomaty:</strong> za výběr se zahraniční kartou si berou 250 ฿, takže vybírejte víc najednou (obvykle max. 20 000 ฿).</li>
+        <li><strong>Drobné:</strong> mějte u sebe bankovky po 20 a 100 ฿, tisícovku stánky ani taxikáři často nerozmění. U 1000 ฿ bankovek dávejte pozor na padělky.</li>
         <li><strong>Převod na koruny:</strong> když ho terminál nebo bankomat nabídne, odmítněte a plaťte v bahtech.</li>
-        <li><strong>Spropitné:</strong> nečeká se, ale potěší.</li>
+        <li><strong>Spropitné:</strong> nečeká se. V turistických podnicích potěší drobné, ale nejvýš kolem 50 ฿; když je na účtu servisní poplatek, nedává se nic.</li>
         <li><strong>Společné výdaje:</strong> zapisujeme do <a href="https://join.settleup.app/emK3YxMagTSm8ag3PE7E" target="_blank" rel="noopener">SettleUp</a>.</li>
       </ul>
     </details>
@@ -705,7 +727,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       <summary><h2 class="text-label-12 caps"><strong>Doprava</strong></h2><span class="chev" aria-hidden="true"></span></summary>
       <ul class="facts text-copy-16">
         <li><strong>Taxi:</strong> přes aplikace Grab nebo Bolt, cenu vidíte předem. V běžném taxíku trvejte na taxametru.</li>
-        <li><strong>Lodě:</strong> mezi Krabi a Koh Lantou jezdí trajekty a minivany, na pláže longtail lodě.</li>
+        <li><strong>Lodě:</strong> mezi Krabi a Koh Lantou jezdí trajekty a minivany, na pláže longtail lodě. U longtailu se cenu domluvte předem, ještě než nastoupíte.</li>
+        <li><strong>Skútr:</strong> potřebujete mezinárodní řidičák se skupinou A a helmu. Bez nich hrozí pokuta a pojišťovna při nehodě nic nezaplatí.</li>
         <li><strong>Podvod s tuk-tukem:</strong> když řidič tvrdí, že chrám je dnes zavřený, a nabízí jinou cestu, skončíte v obchodě.</li>
       </ul>
     </details>
@@ -713,11 +736,12 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       <summary><h2 class="text-label-12 caps"><strong>Zdraví a podnebí</strong></h2><span class="chev" aria-hidden="true"></span></summary>
       <ul class="facts text-copy-16">
         <li><strong>Počasí:</strong> únor a březen jsou období sucha, kolem 30–34 °C.</li>
-        <li><strong>Slunce:</strong> pálí i přes mraky, opalovací krém je nutnost.</li>
+        <li><strong>Slunce:</strong> pálí i přes mraky, opalovací krém je nutnost. V mořských národních parcích jsou zakázané krémy s oxybenzonem a octinoxátem (pokuta až 100 000 ฿), berte krém bez nich („reef safe“).</li>
         <li><strong>Komáři:</strong> repelent kvůli horečce dengue.</li>
         <li><strong>Moře:</strong> Andamanské moře je klidné, ideální na výlety lodí. Červená vlajka znamená silné proudy, nekoupat.</li>
         <li><strong>Medúzy:</strong> na některých plážích jsou stojany s octem na popálení.</li>
         <li><strong>Jídlo:</strong> street food je v pohodě tam, kde jedí místní.</li>
+        <li><strong>Vzteklina:</strong> psy, kočky ani opice nehlaďte. Po kousnutí nebo škrábnutí hned k lékaři.</li>
       </ul>
     </details>
     <details class="fold">
@@ -728,6 +752,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
         <li><strong>Mniši:</strong> ženy by se jich neměly dotýkat ani jim nic podávat přímo do ruky.</li>
         <li><strong>Ladyboys (kathoey):</strong> nesmějte se jim a nefoťte je bez svolení. V Thajsku jsou normální součástí společnosti.</li>
         <li><strong>Bankovky:</strong> nešlapejte na ně, je na nich král.</li>
+        <li><strong>Hymna:</strong> v 8 a v 18 h hraje na veřejných místech (parky, nádraží) státní hymna. Lidé se zastaví a stojí, udělejte to taky.</li>
+        <li><strong>Falešní mniši:</strong> praví mniši o peníze nežebrají. Kdo v rouchu chce peníze na ulici, je podvodník.</li>
       </ul>
     </details>
     <details class="fold">
@@ -735,9 +761,10 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       <ul class="facts text-copy-16">
         <li><strong>Monarchie:</strong> o královské rodině nemluvte hanlivě, v Thajsku je to trestné.</li>
         <li><strong>Vape:</strong> elektronické cigarety jsou nelegální, i jen je mít u sebe. Pokuty jsou vysoké.</li>
+        <li><strong>Recenze:</strong> i pravdivá špatná recenze na internetu může skončit žalobou za pomluvu. Stížnosti řešte raději na místě.</li>
         <li><strong>Kouření na plážích:</strong> na mnoha plážích je zakázané, hrozí pokuta.</li>
         <li><strong>Konopí:</strong> pravidla se v roce 2025 zpřísnila, raději ho vůbec neřešte.</li>
-        <li><strong>Alkohol:</strong> v obchodech (7-Eleven apod.) se prodává jen 11–14 a 17–24 h.</li>
+        <li><strong>Alkohol:</strong> v obchodech (7-Eleven apod.) se prodává 11–24 h (odpolední zákaz byl zrušen).</li>
         <li><strong>Svátky:</strong> o buddhistických svátcích se alkohol neprodává vůbec. Jeden z nich, Makha Bucha, připadá na únor nebo březen; datum pro rok 2027 si ověřte před cestou.</li>
       </ul>
     </details>
@@ -745,24 +772,23 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       <summary><h2 class="text-label-12 caps"><strong>Základní údaje</strong></h2><span class="chev" aria-hidden="true"></span></summary>
       <ul class="facts text-copy-16">
         <li><strong>Časový posun:</strong> +6 hodin oproti Česku (po dobu našeho pobytu).</li>
-        <li><strong>Elektřina:</strong> 230 V. Ploché dvoukolíkové nabíječky obvykle sedí, na velké kulaté vidlice s ochranným kolíkem vezměte redukci.</li>
-        <li><strong>Voda:</strong> z kohoutku se nepije, kupujte balenou.</li>
-        <li><strong>Mobil:</strong> turistická eSIM nebo SIM karta na letišti (AIS, True) je levná a hned vám pojede Grab i mapy.</li>
+        <li><strong>Elektřina:</strong> 220 V, 50 Hz. Ploché dvoukolíkové nabíječky obvykle sedí, na velké kulaté vidlice s ochranným kolíkem vezměte redukci.</li>
+        <li><strong>Voda:</strong> z kohoutku se nepije. Balená je všude, levnější jsou automaty na doplnění lahve (kolem 1 ฿ za litr).</li>
+        <li><strong>Mobil:</strong> turistická eSIM nebo SIM karta na letišti (AIS, True) je levná a hned vám pojede Grab i mapy. SIM prodává i každý 7-Eleven (potřebujete pas).</li>
       </ul>
     </details>
     </div>
-  </div>
-  <section class="faq" id="faq">
-    <header class="sec-head"><h2 class="text-heading-32">Jak to funguje</h2></header>
-    <details>
-      <summary class="text-label-16"><strong>Jak něco upravím?</strong></summary>
+  <section class="panel folds faq" id="faq">
+    <h2 class="faq-title text-label-12 caps"><strong>Jak to funguje</strong></h2>
+    <details class="fold">
+      <summary><h3 class="text-label-14"><strong>Jak něco upravím?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
       <div class="a text-copy-16"><p><strong>Místo a dny:</strong> rozbalte zastávku v Trase a ťukněte na <strong class="ui">Upravit zastávku</strong>. Nová zastávka: <strong class="ui">+ Přidat zastávku</strong> pod Trasou.</p>
-      <p><strong>Ubytování</strong> (stav, odkazy, check-in, kdo rezervoval) se zadává jednou pro celou zastávku, hned pod jejími tlačítky. Check-out se píše k poslednímu dni zastávky. Odkaz z Google Map se na obrazovce Dnes ukáže jako tlačítko <strong class="ui">Navigovat</strong>.</p>
-      <p><strong>Den:</strong> ťukněte do textu a pište program nebo poznámky.</p>
+      <p><strong>Ubytování</strong> (stav, odkazy, check-in, kdo rezervoval) platí pro celou zastávku: ťukněte na kartu <strong class="ui">Ubytování</strong> v rozbalené zastávce. Odkaz z Google Map se na obrazovce Dnes ukáže jako tlačítko <strong class="ui">Navigovat</strong>.</p>
+      <p><strong>Den:</strong> ťukněte na kartu dne a pište program nebo poznámky, pak <strong class="ui">Hotovo</strong>. Check-out se píše k poslednímu dni zastávky.</p>
       <p>Ukládá se to samo a ostatní to hned uvidí. Bez signálu se změny odešlou, až se připojíte.</p></div>
     </details>
-    <details>
-      <summary class="text-label-16"><strong>Co znamenají barvy?</strong></summary>
+    <details class="fold">
+      <summary><h3 class="text-label-14"><strong>Co znamenají barvy?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
       <div class="a text-copy-16"><ul class="faq-status">
         <li><span class="sw s-no text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-no"/></svg><strong>Nerezervováno</strong></span>zatím to nikdo nezařídil</li>
         <li><span class="sw s-yes text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-yes"/></svg><strong>Rezervováno</strong></span>zamluveno, ale nezaplaceno</li>
@@ -771,11 +797,12 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       </ul>
       <p>V kalendáři mají dny stejné barvy. Fialová tečka znamená, že je s námi A². Ťuknutím na den v kalendáři na něj skočíte.</p></div>
     </details>
-    <details>
-      <summary class="text-label-16"><strong>Jde to mít v telefonu jako aplikaci?</strong></summary>
+    <details class="fold">
+      <summary><h3 class="text-label-14"><strong>Jde to mít v telefonu jako aplikaci?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
       <div class="a text-copy-16"><p>Ano. Na iPhonu v Safari ťukněte na <strong class="ui">Sdílet</strong> a pak <strong class="ui">Přidat na plochu</strong>. Na Androidu v Chromu otevřete menu <strong class="ui">⋮</strong> a zvolte <strong class="ui">Přidat na plochu</strong>.</p></div>
     </details>
   </section>
+  </div>
 </section>
 </main>
 <!-- Slovník: one phrase full screen, to show to a driver or waiter -->
@@ -810,6 +837,7 @@ function nowDate(){
     var first = current === null; current = name;
     Object.keys(secs).forEach(function(n){ secs[n].hidden = n !== name; });
     links.forEach(function(a){ if (a.dataset.screen === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    placePill();
     document.body.dataset.screen = name;
     document.title = (name === 'domu' ? '' : NAMES[name] + ' · ') + 'Hello Thailand! 2027';
     if (!first) { window.scrollTo({top: 0, left: 0, behavior: 'instant'}); secs[name].focus({preventScroll: true}); }
@@ -822,6 +850,17 @@ function nowDate(){
     if (location.hash !== '#/' + n) { try { history.pushState(null, '', '#/' + n); } catch (e) {} }
   }
   window.HT = {go: go};
+  // the pill sits under the current tab; it only glides once it has been placed (no slide in from the left on load)
+  var navIn = document.querySelector('.nav-in');
+  function placePill(){
+    var a = navIn.querySelector('a[aria-current="page"]');
+    if (!a) return;
+    navIn.style.setProperty('--pill-x', a.offsetLeft + 'px');
+    navIn.style.setProperty('--pill-w', a.offsetWidth + 'px');
+    if (!navIn.classList.contains('glide') && a.offsetWidth) requestAnimationFrame(function(){ navIn.classList.add('glide'); });
+  }
+  // phone ↔ desktop layout, rotation, font load: the tabs change size, so the pill follows
+  if (window.ResizeObserver) new ResizeObserver(placePill).observe(navIn);
   // sticky bar: the screen's name replaces the logotype once the screen's own heading is under the bar
   var hero = document.querySelector('.hero'), heroPage = document.getElementById('heroPage'), queued = false;
   function syncTitle(){
@@ -855,7 +894,6 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   var START = TRIP_START, A2_LAST = 11;
   var DAYS = ['ne','po','út','st','čt','pá','so'];
   var MONTH_NAMES = ['leden','únor','březen','duben','květen','červen','červenec','srpen','září','říjen','listopad','prosinec'];
-  var MONTHS = ['led','úno','bře','dub','kvě','čvn','čvc','srp','zář','říj','lis','pro'];
   var STATUSES = ['Nerezervováno! >:(','Rezervováno. :)','Zaplaceno! :D','Zrušeno! <:('];
   var PEOPLE = ['Maty','Lucie','Jasan','Špony','Adéla'];
   var STAV_CLASS = {'Nerezervováno! >:(':'s-no','Rezervováno. :)':'s-yes','Zaplaceno! :D':'s-paid','Zrušeno! <:(':'s-x'};
@@ -966,7 +1004,9 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   // and older mixed-case values are read that way, so "Krabi" and "KRABI" are one place
   function placeName(v){ return (v || '').trim().toLocaleUpperCase('cs'); }
   function dateOf(row){ var d = new Date(START); d.setDate(START.getDate() + row.id - 1); return d; }
-  function fmt(d){ return d.getDate() + '. ' + (d.getMonth()+1) + '.'; }
+  function fmt(d){ return d.getDate() + '.\u00a0' + (d.getMonth()+1) + '.'; }
+  // "den 2 ze 3", "den 5 z 32": ze before numbers that start with a cluster (dvou, tří, čtyř, šesti, sedmi, dvanácti…)
+  function zOf(n){ return /^([2-467]|1[2-467]|[23]\d)$/.test(n) ? ' ze ' : ' z '; }
   function sameDay(a, b){ return a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate(); }
   function dny(n){ return n === 1 ? 'den' : n >= 2 && n <= 4 ? 'dny' : 'dní'; }
   // map any saved variant ("Nerezervováno.", "Zrušené!" …) to the current label
@@ -1141,31 +1181,31 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
   }
   // ---------- Dnes screen ----------
   // prev = yesterday's row on a moving day (the place changes today), else nothing
-  function dayCard(row, label, compact, prev){
+  function dayCard(row, label, prev){
     var d = dateOf(row), card = el('div', 'panel today-card'), head = el('div', 'today-head');
     var h = el('h2', 'text-label-12 caps'); h.appendChild(el('strong', null, label)); head.appendChild(h);
     head.appendChild(el('span', 'text-label-14 tabular-nums', DAYS[d.getDay()] + ' ' + fmt(d)));
     card.appendChild(head);
     // the place name opens this day in Plán
-    var title = el('a', 'place-link ' + (compact || !placeName(row.lok) ? 'text-heading-24' : 'text-heading-32') + (placeName(row.lok) ? '' : ' muted'), (prev ? placeName(prev.lok) + ' → ' : '') + (placeName(row.lok) || 'Místo zatím není určeno'));
+    var title = el('a', 'place-link ' + (!placeName(row.lok) ? 'text-heading-24' : 'text-heading-32') + (placeName(row.lok) ? '' : ' muted'), (prev ? placeName(prev.lok) + ' → ' : '') + (placeName(row.lok) || 'Místo zatím není určeno'));
     title.href = '#day-' + row.id; title.setAttribute('aria-label', title.textContent + ', otevřít v plánu');
     title.addEventListener('click', function(e){ e.preventDefault(); if (window.HT) window.HT.go('domu'); goToDay(row.id); });
     card.appendChild(title);
     var prog = (row.prog || '').trim();
     card.appendChild(el('p', 'text-copy-16 pre' + (prog ? '' : ' muted'), prog || 'Program zatím není vyplněný.'));
-    if (compact) return card;
     var notes = (row.notes || '').trim();
     if (notes) card.appendChild(el('p', 'text-copy-14 pre muted', notes));
     var wrap = el('div', 'today-day'); wrap.appendChild(card);
     // moving day: check-out from the stop we leave (saved on its last day)
-    if (prev) {
+    if (prev && (prev.checkout || '').trim()) {
       var from = el('div', 'panel today-stay'), fh = el('h2', 'text-label-14'); fh.appendChild(el('strong', null, 'Odjezd z ' + placeName(prev.lok)));
       from.appendChild(fh);
-      if ((prev.checkout || '').trim()) { var cout = el('p', 'stay-who text-label-14', 'Check-out '); cout.appendChild(el('strong', null, prev.checkout.trim())); from.appendChild(cout); }
+      var cout = el('p', 'stay-who text-label-14', 'Check-out '); cout.appendChild(el('strong', null, prev.checkout.trim())); from.appendChild(cout);
       wrap.appendChild(from);
     }
     // tonight's bed, its own card: status, who booked, other links, then the Navigovat button where the thumb is
-    var links = parseLinks(row.links), st = stavKey(row.stav);
+    var stop = segments().filter(function(sg){ return sg.rows.indexOf(row) >= 0; })[0];
+    var links = parseLinks(stop && stop.name ? stopLinks(stop.rows) : row.links), st = stavKey(row.stav);
     if (!isHomeDay(row) && (links.length || st || row.booked_by || (row.checkin || '').trim())) {
       var stay = el('div', 'panel today-stay'), top = el('div', 'stay-top'), sh = el('h2', 'text-label-14');
       sh.appendChild(el('strong', null, prev ? 'Nové ubytování' : 'Ubytování')); top.appendChild(sh);
@@ -1185,6 +1225,19 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       wrap.appendChild(stay);
     }
     return wrap;
+  }
+  // tomorrow is a preview: one row with the place and the program's first line, opening the day in Plán
+  function tomorrowRow(row){
+    var box = el('div', 'panel flush'), go = el('button', 'row-link tomorrow'); go.type = 'button';
+    go.appendChild(el('span', 'tm-when text-label-12 caps', 'Zítra'));
+    var txt = el('span', 'tm-text');
+    txt.appendChild(el('strong', 'text-label-14', placeName(row.lok) || 'Místo zatím není určeno'));
+    var prog = (row.prog || '').trim().split('\n')[0];
+    if (prog) txt.appendChild(el('span', 'tm-prog text-copy-14', prog));
+    go.appendChild(txt);
+    go.addEventListener('click', function(){ if (window.HT) window.HT.go('domu'); goToDay(row.id); });
+    box.appendChild(go);
+    return box;
   }
   function renderToday(){
     if (!todayEl || !rows.length) return;
@@ -1216,8 +1269,8 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     } else if (n <= total) {
       var row = rows[n - 1], prev = n > 1 ? rows[n - 2] : null;
       var moving = prev && placeName(prev.lok) && placeName(row.lok) && placeName(prev.lok) !== placeName(row.lok);
-      todayEl.appendChild(dayCard(row, 'Dnes · den ' + n + ' z ' + total, false, moving ? prev : null));
-      if (n < total) todayEl.appendChild(dayCard(rows[n], 'Zítra', true));
+      todayEl.appendChild(dayCard(row, 'Dnes · den ' + n + zOf(total) + total, moving ? prev : null));
+      if (n < total) todayEl.appendChild(tomorrowRow(rows[n]));
     } else {
       var q = el('div', 'panel stats'), qh = el('h2', 'text-heading-24', 'Jsme doma! Díky za vzpomínky!'), qc = el('div', 'count');
       q.appendChild(qh);
@@ -1379,18 +1432,15 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
 
     var when = el('div', 'when');
     var dw = el('span', 'dw text-label-12 caps'); dw.appendChild(el('strong', null, DAYS[date.getDay()])); when.appendChild(dw);
-    when.appendChild(el('span', 'dnum text-heading-24 tabular-nums', date.getDate()));
-    when.appendChild(el('span', 'dmon text-label-12', MONTHS[date.getMonth()]));
+    var dd = el('span', 'text-label-12 tabular-nums'); dd.appendChild(el('strong', null, fmt(date))); when.appendChild(dd);
+    if (sameDay(date, today)) { var now = el('span', 'tag now text-label-12'); now.appendChild(el('strong', null, 'Dnes')); when.appendChild(now); }
     if (row.id === 1 || row.id === A2_LAST) { var a2 = el('span', 'tag a2 text-label-12'); a2.title = 'Špony a Adéla jsou s námi dny 1–' + A2_LAST; a2.appendChild(el('strong', null, 'A²')); when.appendChild(a2); }
     card.appendChild(when);
 
     var dayName = 'den ' + row.id + ', ' + DAYS[date.getDay()] + ' ' + fmt(date);
     // the place is set on the whole stop (Upravit zastávku), so the day card doesn't repeat it
     var body = el('div', 'body'); card.appendChild(body);
-    function start(){
-      body.innerHTML = '';
-      if (sameDay(date, today)) { var top = el('div', 'top'), now = el('span', 'tag now text-label-12'); now.appendChild(el('strong', null, 'Dnes')); top.appendChild(now); body.appendChild(top); }
-    }
+    function start(){ body.innerHTML = ''; }
     editCard(card, 'Upravit ' + dayName, function(){
       start();
       var prog = (row.prog || '').trim(), notes = (row.notes || '').trim(), co = (row.checkout || '').trim();
@@ -1480,9 +1530,12 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     renderOverview();
     timeline.innerHTML = '';
     if (rows.length) timeline.appendChild(flightRow('land'));
+    var today = nowDate(); today.setHours(0,0,0,0);
     segments().forEach(function(s, i){
+      var di = -1; s.rows.forEach(function(r, ri){ if (sameDay(dateOf(r), today)) di = ri; });
+      var past = dateOf(s.rows[s.rows.length - 1]) < today;
       var key = s.name + ':' + s.rows[0].id;
-      var seg = el('details', 'seg' + (s.name ? '' : ' free')); seg.id = 'seg-' + i; seg.open = key === openKey;
+      var seg = el('details', 'seg' + (s.name ? '' : ' free') + (di >= 0 ? ' here' : past ? ' past' : '')); seg.id = 'seg-' + i; seg.open = key === openKey;
       seg.addEventListener('toggle', function(){
         if (seg.open) { openKey = key; return; }
         if (openKey === key) openKey = null;
@@ -1498,7 +1551,9 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
         head.scrollIntoView({behavior: SMOOTH(), block: 'start'});
       });
       var mark = el('span', 'rt-mark'); mark.appendChild(el('span', 'rt-dot')); head.appendChild(mark);
-      head.appendChild(el('span', 'rt-name text-label-14', s.name || 'Bez místa'));
+      var nm = el('span', 'rt-name text-label-14', s.name || 'Bez místa');
+      if (di >= 0) nm.appendChild(el('span', 'rt-here text-label-12', 'Den ' + (di + 1) + zOf(s.rows.length) + s.rows.length));
+      head.appendChild(nm);
       var a = dateOf(s.rows[0]), b = dateOf(s.rows[s.rows.length - 1]);
       head.appendChild(el('span', 'rt-dates text-label-13 tabular-nums', s.rows.length > 1 ? fmt(a) + ' – ' + fmt(b) : fmt(a)));
       head.appendChild(el('span', 'rt-len text-label-12 tabular-nums', s.rows.length + ' ' + dny(s.rows.length)));
@@ -1516,7 +1571,17 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     });
     if (rows.length) timeline.appendChild(flightRow('takeoff'));
     fitAll();
+    markHere();
   }
+  // the route line is solid down to the current stop's dot (0 before and after the trip: light all the way)
+  function markHere(){
+    var dot = timeline.querySelector('.seg.here > summary .rt-dot'), y = 0;
+    if (dot) y = dot.getBoundingClientRect().top + 8 - timeline.getBoundingClientRect().top - 20;
+    else if (timeline.querySelector('.seg.past') && !timeline.querySelector('.seg:not(.past)')) y = 1e5;
+    timeline.style.setProperty('--here', Math.max(y, 0) + 'px');
+  }
+  // the dot moves when Plán is shown or a stop opens or closes above it; both change the route's size
+  if (window.ResizeObserver) new ResizeObserver(function(){ markHere(); }).observe(timeline);
   // self-check of the parts that can lose data; open the app with ?selftest and look at the console
   if (/[?&]selftest\b/.test(location.search)) {
     var lt = 'Hotel | https://a.cz/x\nhttps://b.cz';
@@ -1647,15 +1712,18 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       [['Pomoc!', 'ช่วยด้วย', 'čuaj duaj', 'em']],
       [['Zavolejte policii', 'เรียกตำรวจ', 'riak tamruat'], ['Potřebuji lékaře', 'ต้องการหมอ', 'tongkan mó']],
       [['Kde je nemocnice?', 'โรงพยาบาลอยู่ที่ไหน', 'róng phajabán jú thí naj']],
-      [['Lékárna', 'ร้านขายยา', 'rán kháj já'], ['Mám alergii na…', 'ฉันแพ้…', 'čan phé…']]
+      [['Lékárna', 'ร้านขายยา', 'rán kháj já'], ['Mám alergii na…', 'ฉันแพ้…', 'čan phé…']],
+      [['Je mi špatně', 'ไม่สบาย', 'maj sabaj'], ['Ztratil(a) jsem se', 'หลงทาง', 'long tháng']]
     ]},
     {title: 'Základy', rows: [
       [['Ahoj / dobrý den', 'สวัสดี', 'sawatdí'], ['Na shledanou', 'ลาก่อน', 'lá kon']],
-      [['Ano', 'ใช่', 'čaj'], ['Ne', 'ไม่ใช่', 'maj čaj']],
+      [['Ano', 'ครับ / ค่ะ', 'khráp / khá']],
+      [['Ne', 'ไม่ครับ / ไม่ค่ะ', 'maj khráp / maj khá']],
       [['Děkuji', 'ขอบคุณ', 'khop khun'], ['Není zač / nevadí', 'ไม่เป็นไร', 'maj pen raj']],
       [['Promiňte', 'ขอโทษ', 'khó thót'], ['Nerozumím', 'ไม่เข้าใจ', 'maj khau čaj']],
       [['Mluvíte anglicky?', 'พูดภาษาอังกฤษได้ไหม', 'phút phásá angkrit daj maj']],
-      [['Máme rezervaci', 'จองไว้แล้ว', 'čong wáj léu'], ['Je nás pět', 'เรามาห้าคน', 'rau má há khon']]
+      [['Máme rezervaci', 'จองไว้แล้ว', 'čong wáj léu'], ['Je nás pět', 'เรามาห้าคน', 'rau má há khon']],
+      [['Máte volný pokoj?', 'มีห้องว่างไหม', 'mí hong wáng maj'], ['Dnes / zítra', 'วันนี้ / พรุ่งนี้', 'wan ní / phrung ní']]
     ]},
     {title: 'Jídlo a pití', rows: [
       [['Nepálivé, prosím', 'ไม่เผ็ด', 'maj phet'], ['Trochu pálivé', 'เผ็ดนิดหน่อย', 'phet nit noj']],
@@ -1663,6 +1731,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
       [['Bez ledu', 'ไม่ใส่น้ำแข็ง', 'maj saj nám kheng'], ['Jím vegetariánsky', 'กินมังสวิรัติ', 'kin mangsawirat']],
       [['Bez cukru', 'ไม่หวาน', 'maj wán'], ['Méně sladké', 'หวานน้อย', 'wán noj']],
       [['S sebou', 'กลับบ้าน', 'klap bán'], ['Sníme tady', 'ทานที่นี่', 'than thí ní']],
+      [['Můžu vidět menu?', 'ขอดูเมนู', 'khó dú mínú'], ['Na zdraví!', 'ชนแก้ว', 'čon kéu']],
       [['Chutné!', 'อร่อย', 'aroj'], ['Účet, prosím', 'เช็คบิลด้วย', 'ček bin duaj']]
     ]},
     {title: 'Nakupování', rows: [
@@ -1673,14 +1742,17 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     {title: 'Doprava', rows: [
       [['Zapněte taxametr', 'เปิดมิเตอร์', 'pert míter'], ['Zastavte tady', 'จอดตรงนี้', 'čot trong ní']],
       [['Doleva', 'ซ้าย', 'sáj'], ['Rovně', 'ตรงไป', 'trong paj'], ['Doprava', 'ขวา', 'khwá']],
+      [['Jeďte do…', 'ไป…', 'paj…'], ['Je to daleko?', 'ไกลไหม', 'klaj maj']],
       [['Na letiště', 'ไปสนามบิน', 'paj sanám bin']],
+      [['Ukažte mi to na mapě', 'ช่วยชี้แผนที่ได้ไหม', 'čuaj čí phen thí daj maj']],
       [['Kde je přístaviště?', 'ท่าเรืออยู่ที่ไหน', 'thá rua jú thí naj'], ['V kolik jede loď?', 'เรือออกกี่โมง', 'rua ók kí mong']],
       [['Kde je toaleta?', 'ห้องน้ำอยู่ที่ไหน', 'hong nám jú thí naj']]
     ]},
     {title: 'Čísla', numbers: true, rows: [[
       ['1', 'หนึ่ง', 'nung'], ['2', 'สอง', 'song'], ['3', 'สาม', 'sám'], ['4', 'สี่', 'sí'], ['5', 'ห้า', 'há'],
       ['6', 'หก', 'hok'], ['7', 'เจ็ด', 'čet'], ['8', 'แปด', 'pet'], ['9', 'เก้า', 'kau'], ['10', 'สิบ', 'sip'],
-      ['20', 'ยี่สิบ', 'jí sip'], ['100', 'ร้อย', 'roj'], ['1000', 'พัน', 'phan']
+      ['11', 'สิบเอ็ด', 'sip et'], ['20', 'ยี่สิบ', 'jí sip'], ['50', 'ห้าสิบ', 'há sip'], ['100', 'ร้อย', 'roj'],
+      ['500', 'ห้าร้อย', 'há roj'], ['1000', 'พัน', 'phan'], ['10 000', 'หมื่น', 'mún']
     ]]}
   ];
   var SIZE = {1: 'full', 2: 'half', 3: 'third'};

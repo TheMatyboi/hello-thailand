@@ -4,9 +4,10 @@
 // Fonts (fonts/), the Supabase library and icons: served from the saved copy, refreshed in the background.
 // Itinerary data (supabase.co) is not handled here: the page keeps its own copy of the last loaded days.
 // v2: the Supabase library is now checked by hash, which needs a fresh (CORS) copy instead of the old one
-const CACHE = 'ht-v2';
+const CACHE = 'ht-v3';
 const SHELL = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png',
-  './fonts/geist-latin.woff2', './fonts/geist-latin-ext.woff2'];
+  './fonts/geist-latin.woff2', './fonts/geist-latin-ext.woff2',
+  './fonts/noto-sans-thai-looped.woff2'];
 
 self.addEventListener('install', (e) => {
   e.waitUntil(caches.open(CACHE).then((c) => c.addAll(SHELL)).then(() => self.skipWaiting()));
