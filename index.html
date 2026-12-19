@@ -30,6 +30,8 @@
   --mango:#ffc53d; --mint:#8fe0c0; --mint-soft:#c6efdf; --lime:#e1f27a; --coral:#ff7a5c;
   --near-black:#121212; --on-block:#121212; --on-block-muted:#4a443a; --field:#ffffff;
   --text:var(--near-black); --text-muted:#5e584c;
+  /* the page's own values, for cards inside a colour block to go back to (they resolve after the dark overrides) */
+  --field-page:var(--field); --accent-page:var(--accent); --on-accent-page:var(--on-accent); --sand-page:var(--sand); --sand-2-page:var(--sand-2); --line-page:var(--line);
   /* roles the components use */
   --page:var(--cream); --surface:var(--cream); --surface-2:var(--sand); --well:var(--sand); --fill:var(--sand-2); --line:rgba(18,18,18,.14);
   --ink:var(--text); --muted:var(--text-muted); --shadow:none;
@@ -42,8 +44,6 @@
   --s-yes-bg:var(--near-black); --s-yes-ink:#fbf8f1;
   --s-paid-bg:var(--near-black); --s-paid-ink:#fbf8f1;
   --s-x-bg:var(--near-black); --s-x-ink:#fbf8f1;
-  /* A² (Špony and Adéla, first part of the trip): a black tag and dot */
-  --a2-bg:var(--near-black); --a2-ink:#fbf8f1;
   /* bottom bar: a dark pill, the current tab a light pill */
   --nav-bg:var(--near-black); --nav-ink:#d9d5cc; --nav-pill:var(--cream); --nav-on-pill:var(--near-black);
   color-scheme:light;
@@ -190,7 +190,7 @@ body[data-screen="slovnik"] .hero::after{display:none}
 .stop-form .btns{display:flex;gap:8px}
 .stop-form .btns,.stop-form .stop-warn{grid-column:1 / -1}
 .btn{border-radius:8px;padding:8px 14px;cursor:pointer;border:1px solid transparent;background:none;color:var(--ink);transition:background .15s}
-.btn:hover{background:var(--surface-2)}
+.btn:hover{background:var(--sand-2)}
 .btn.primary{background:var(--accent);color:var(--on-accent)}
 .btn.primary:hover,.btn.danger:hover{filter:brightness(.95)}
 .stats{display:flex;flex-direction:column;gap:14px}
@@ -227,7 +227,7 @@ button.cal-day:hover{filter:brightness(.94)}
 .cal-day.s-x{background:var(--s-x-bg);color:var(--s-x-ink);box-shadow:none}
 .cal-day[data-mark]{padding-bottom:11px}
 .cal-day[data-mark]::before{content:attr(data-mark);position:absolute;left:0;right:0;bottom:3px;font-size:11px;font-weight:600;line-height:1}
-.cal-day.a2::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--a2-ink)}
+.cal-day.a2::after{content:"";position:absolute;top:4px;right:4px;width:5px;height:5px;border-radius:50%;background:var(--ink)}
 /* today: an accent ring on top of the day's status colour */
 .cal-day.today{box-shadow:0 0 0 2px var(--accent);font-weight:700}
 @keyframes flash{0%,40%{background:var(--accent-soft)}100%{background:var(--well)}}
@@ -244,7 +244,7 @@ summary.rt-row::-webkit-details-marker{display:none}
 .seg[open] > .days{margin:0;padding:6px 0 0}
 /* actions for the whole stop, at the top of the open stop */
 .seg-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:0 6px}
-.seg-edit{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--near-black);color:#fbf8f1;cursor:pointer}
+.seg-edit{min-height:40px;padding:0 16px;border:0;border-radius:999px;cursor:pointer}
 .days > .stop-form{margin-top:0}
 .days{display:grid;gap:6px}
 .seg-remove{justify-self:start;min-height:40px;padding:0 12px;border:0;background:none;color:var(--danger);cursor:pointer;border-radius:999px;transition:background .15s}
@@ -256,17 +256,15 @@ summary.rt-row::-webkit-details-marker{display:none}
 .card-hit{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;transition:background .15s}
 .card-hit::after{content:"";position:absolute;bottom:14px;right:14px;width:16px;height:16px;background:var(--muted);opacity:.4;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4'/%3E%3Cpath d='M13.5 6.5l4 4'/%3E%3C/svg%3E") center/contain no-repeat}
 @media (hover:hover){ .card-hit:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)} }
-.card-hit:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.card-hit:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .day-stay .links a{position:relative;z-index:1}
 .day:not(.editing) .body{padding-right:40px}
 .days > .day-stay:not(.editing) > :not(.stay-top,.card-hit){margin-right:28px}
 /* only the status line (nothing under it): keep the pill clear of the pencil */
 .days > .day-stay:not(.editing) > .stay-top:nth-last-child(2){padding-right:28px}
 .body p{margin:0}
-.editing{box-shadow:0 0 0 2px var(--accent)}
 .editing [contenteditable]{margin:0;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);box-shadow:var(--shadow)}
-.editing [contenteditable]:hover{background:var(--surface)}
-.editing [contenteditable]:focus{border-color:var(--muted);box-shadow:0 0 0 3px color-mix(in srgb,var(--muted) 30%,transparent)}
+.editing [contenteditable]:hover{background:var(--field)}
 .card-done{align-self:flex-start}
 /* links: a name and an address per row */
 /* name above the address (phones are too narrow for both on one line), the delete × beside both */
@@ -277,7 +275,7 @@ summary.rt-row::-webkit-details-marker{display:none}
 .link-row input{width:100%;min-width:0;min-height:40px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:8px 10px;outline:0;box-shadow:var(--shadow)}
 .link-row input[aria-invalid="true"]{border-color:var(--danger)}
 .link-x{min-height:40px;border:0;border-radius:8px;background:none;color:var(--muted);font-size:20px;cursor:pointer}
-.link-x:hover{background:var(--surface-2)}
+.link-x:hover{background:var(--sand-2)}
 .stop-form .seg-remove{justify-self:start;grid-column:1 / -1}
 .btn{min-height:40px}
 .btn.danger{background:var(--danger);color:var(--on-danger)}
@@ -289,7 +287,7 @@ summary.rt-row::-webkit-details-marker{display:none}
 .when .dw{color:var(--danger)}
 .body{padding:6px 16px 14px;min-width:0;display:flex;flex-direction:column;gap:12px}
 .tag{border-radius:6px;padding:1px 8px}
-.tag.a2{background:var(--a2-bg);color:var(--a2-ink)}
+.tag.a2{background:var(--ink);color:var(--page)}
 .tag.now{background:var(--accent);color:var(--on-accent)}
 .row{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px}
 .lbl{color:var(--muted);width:100%}
@@ -303,7 +301,7 @@ summary.rt-row::-webkit-details-marker{display:none}
 [contenteditable]:hover{background:var(--surface-2)}
 [contenteditable]:empty::before{content:attr(data-ph);color:var(--muted);font-style:italic;text-transform:none;letter-spacing:0}
 .edit-links{display:inline-flex;align-items:center;min-height:40px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:0 14px;cursor:pointer;box-shadow:var(--shadow);transition:background .15s}
-.edit-links:hover{background:var(--surface-2)}
+.edit-links:hover{background:var(--sand-2)}
 .link-edit{display:flex;flex-direction:column;gap:6px;width:100%}
 .link-err{margin:0;color:var(--danger)}
 
@@ -419,8 +417,8 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 /* who booked: initials in round bubbles; the chosen one turns black */
 .avatars{display:flex;flex-wrap:wrap;gap:6px}
 .avatar{width:40px;height:40px;padding:0;border:0;border-radius:50%;display:grid;place-items:center;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-weight:600;cursor:pointer;transition:background .15s,color .15s}
-@media (hover:hover){ .avatar:hover{background:var(--surface-2)} }
-.avatar[aria-pressed="true"]{background:var(--ink);color:var(--page);box-shadow:none}
+@media (hover:hover){ .avatar:hover{background:var(--sand-2)} }
+.avatar[aria-pressed="true"]{background:var(--accent);color:var(--on-accent);box-shadow:none}
 
 /* Dnes */
 .today{display:grid;gap:16px}
@@ -496,7 +494,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
 .dict-jump button:hover{background:var(--surface-2)}
 .phrase{cursor:pointer;transition:background .15s}
 .phrase:hover{background:var(--surface-2)}
-.phrase:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.phrase:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* full-screen phrase */
 .show{position:fixed;inset:0;z-index:50;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:24px 24px calc(96px + env(safe-area-inset-bottom,0px));background:var(--page);text-align:center;cursor:pointer}
 .show[hidden]{display:none}
@@ -592,9 +590,7 @@ body{padding-bottom:calc(70px + env(safe-area-inset-bottom,0px))}
   .faq-status li{grid-template-columns:1fr;gap:4px}
 }
 /* keyboard focus, everywhere */
-button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
-/* fields you type in: on focus they turn white with a thin ink ring (no blue box), the same black-and-white
-   language as the selected avatar. Placed after the rule above so it replaces the blue outline for these */
+button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible,[contenteditable]:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 /* press feedback: tappable cards and rows give a little when pressed */
 .phrase,.row-link,.day,.day-stay{transition:transform .12s ease-out}
 .phrase:active,.row-link:active,.day:not(.editing):has(> .card-hit:active),.day-stay:not(.editing):has(> .card-hit:active){transform:scale(.98)}
@@ -602,15 +598,16 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 @keyframes reveal{from{opacity:0;transform:translateY(-4px)}}
 .pron[open] > p,.fold[open] > :not(summary),.seg[open] > .days{animation:reveal .2s ease-out}
 @media (prefers-reduced-motion:reduce){.phrase,.row-link,.day,.day-stay,.nav a,.nav-in.glide::before{transition:none}.phrase:active,.row-link:active,.day:has(> .card-hit:active),.day-stay:has(> .card-hit:active){transform:none}.pron[open] > p,.fold[open] > :not(summary),.seg[open] > .days{animation:none}}
-.stop-form input:focus,.stop-form select:focus,.dict-search:focus,.link-row input:focus,.convert input:focus{border-color:var(--muted);box-shadow:0 0 0 3px color-mix(in srgb,var(--muted) 30%,transparent);outline:none}
-[contenteditable]:focus{background:var(--surface);box-shadow:0 0 0 1px var(--muted),0 0 0 4px color-mix(in srgb,var(--muted) 25%,transparent);outline:none}
+/* fields you type in: a 2px ink outline in place of the border, no glow */
+.stop-form input:focus,.stop-form select:focus,.dict-search:focus,.link-row input:focus,.convert input:focus,[contenteditable]:focus{outline:2px solid var(--ink);outline-offset:-1px;border-color:transparent;box-shadow:none}
 
 /* ---------- Barvy: colour blocks and shapes (docs/adr/0001) ---------- */
 /* text on a colour block is near-black, in dark mode too */
 .today-card.now,.today-stay,.tomorrow,#stats,.cv-panel,.sos,.seg.here,.rt-row.flight,.days > .day-stay,.phrase.em,
-.cal-day.fly,.cal-day.s-paid,.cal-day.s-yes,.cal-day.today{--ink:var(--on-block);--muted:var(--on-block-muted);--line:rgba(18,18,18,.16);color:var(--ink)}
+.cal-day.fly,.cal-day.s-paid,.cal-day.s-yes,.cal-day.today{--ink:var(--on-block);--muted:var(--on-block-muted);--line:rgba(18,18,18,.16);color:var(--ink);
+  --field:#ffffff;--accent:var(--near-black);--on-accent:#fbf8f1;--sand:rgba(255,255,255,.55);--sand-2:rgba(255,255,255,.75)}
 /* cards inside a block go back to the page's own text colours */
-.days > .day,.stop-form{--ink:var(--text);--muted:var(--text-muted);color:var(--ink)}
+.days > .day,.stop-form{--ink:var(--text);--muted:var(--text-muted);--field:var(--field-page);--accent:var(--accent-page);--on-accent:var(--on-accent-page);--sand:var(--sand-page);--sand-2:var(--sand-2-page);--line:var(--line-page);color:var(--ink)}
 .today-card.now{background:var(--mango)}
 .today-stay,.days > .day-stay{background:var(--mint)}
 #stats,.cv-panel{background:var(--lime)}
@@ -626,7 +623,8 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 .stop-form input,.stop-form select,.link-row input,.convert input,.editing [contenteditable]{background:var(--field);border:1px solid var(--line);border-radius:12px;box-shadow:none}
 .avatar{background:var(--field)}
 .btn{border-radius:999px}
-.btn.primary,.add-stop,.navigate,.show-say{background:var(--near-black);color:#fbf8f1;border:0;box-shadow:none}
+.btn.primary,.add-stop,.show-say,.seg-edit{background:var(--accent);color:var(--on-accent);border:0;box-shadow:none}
+.navigate{background:var(--near-black);color:#fbf8f1}
 .add-stop,.edit-links,.show-close{border:0;border-radius:999px;box-shadow:none}
 .edit-links,.show-close{background:var(--sand)}
 .navigate{min-height:50px;border-radius:16px}
@@ -661,7 +659,6 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 /* only "nothing booked" and flights keep a sign; colour says the rest */
 .cal-day.s-yes::before,.cal-day.s-paid::before,.cal-day.s-x::before{content:none}
 .cal-day.s-yes[data-mark],.cal-day.s-paid[data-mark],.cal-day.s-x[data-mark]{padding-bottom:2px}
-.cal-day.a2::after{background:var(--ink)}
 .cal-bar .meter{height:12px;background:var(--cream)}
 .meter i.s-paid{background:var(--mint)}
 .meter i.s-yes{background:var(--mint-soft)}
