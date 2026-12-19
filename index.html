@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hello Thailand! 2027</title>
+<title>Ťuk-ťuk</title>
 <!-- private trip app: keep it out of search engines -->
 <meta name="robots" content="noindex, nofollow">
 <meta name="referrer" content="no-referrer">
@@ -13,47 +13,51 @@
 <link rel="icon" type="image/png" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Thailand">
+<meta name="apple-mobile-web-app-title" content="Ťuk-ťuk">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#fbf8f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#141311" media="(prefers-color-scheme: dark)">
 <link rel="preconnect" href="https://wjlezsrlfoiwxpnftgiv.supabase.co" crossorigin>
-<!-- Geist is served from this site (fonts/), so the first visit needs no extra servers -->
+<!-- Geist and Space Grotesk are served from this site (fonts/), so the first visit needs no extra servers -->
 <link rel="preload" href="fonts/geist-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/space-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
 <style>
-/* Design system: shadcn/ui "neutral" look in plain CSS (white cards with hairline borders, 8–12px corners),
-   one UI accent (the HT blue), semantic accents for status and people */
+/* Barvy (docs/adr/0001): flat blocks of strong colour on cream, no borders or shadows, and each colour always
+   means one thing: mango = today and the stop we're at, mint = accommodation, lime = tomorrow and flights,
+   coral = help and emergency, sand = everything else. Text on a colour block is always near-black (--on-block) */
 :root{
-  /* neutrals */
-  --white:#ffffff; --gray-50:#f5f5f5; --gray-100:#ebebeb; --gray-200:#e5e5e5; --gray-500:#737373; --near-black:#0a0a0a;
-  /* roles */
-  --page:var(--white); --surface:var(--white); --surface-2:var(--gray-50); --well:var(--gray-50); --fill:var(--gray-100); --line:var(--gray-200);
-  --ink:var(--near-black); --muted:var(--gray-500); --shadow:0 1px 2px rgba(0,0,0,.05);
-  /* UI accent: links, save state, day pills, actions */
-  --accent:#1e5bd7; --accent-soft:#e3ecfc; --on-accent:var(--white);
-  /* danger: today, weekend labels, remove */
-  --danger:#c81e3c; --on-danger:var(--white);
-  /* reservation status */
-  /* Tropical status palette, chosen to sit around the blue accent: coral, mango, mint, fuchsia */
-  --s-no-bg:#ffb199; --s-no-ink:#8c2a12;
-  --s-yes-bg:#ffd966; --s-yes-ink:#674700;
-  --s-paid-bg:#a6f0d5; --s-paid-ink:#00684a;
-  --s-x-bg:#f7b2d9; --s-x-ink:#8c1457;
-  /* person: violet belongs to A² (Špony and Adéla, first part of the trip) */
-  --a2-bg:#d9ccff; --a2-ink:#4b2fa0;
+  --cream:#fbf8f1; --sand:#efe9db; --sand-2:#e6dfcd;
+  --mango:#ffc53d; --mint:#8fe0c0; --mint-soft:#c6efdf; --lime:#e1f27a; --coral:#ff7a5c;
+  --near-black:#121212; --on-block:#121212; --on-block-muted:#4a443a; --field:#ffffff;
+  --text:var(--near-black); --text-muted:#5e584c;
+  /* roles the components use */
+  --page:var(--cream); --surface:var(--cream); --surface-2:var(--sand); --well:var(--sand); --fill:var(--sand-2); --line:rgba(18,18,18,.14);
+  --ink:var(--text); --muted:var(--text-muted); --shadow:none;
+  /* actions are near-black pills */
+  --accent:var(--near-black); --accent-soft:var(--sand); --on-accent:var(--cream);
+  /* errors and removing things */
+  --danger:#b4261a; --on-danger:#ffffff;
+  /* booking statuses are black pills with a face; the calendar shows them in mint instead */
+  --s-no-bg:var(--near-black); --s-no-ink:#fbf8f1;
+  --s-yes-bg:var(--near-black); --s-yes-ink:#fbf8f1;
+  --s-paid-bg:var(--near-black); --s-paid-ink:#fbf8f1;
+  --s-x-bg:var(--near-black); --s-x-ink:#fbf8f1;
+  /* A² (Špony and Adéla, first part of the trip): a black tag and dot */
+  --a2-bg:var(--near-black); --a2-ink:#fbf8f1;
+  /* bottom bar: a dark pill, the current tab a light pill */
+  --nav-bg:var(--near-black); --nav-ink:#d9d5cc; --nav-pill:var(--cream); --nav-on-pill:var(--near-black);
   color-scheme:light;
 }
 @media (prefers-color-scheme: dark){
+  /* the same colours, a little darker, on near-black; text on them stays near-black */
   :root{
-  --page:#0a0a0a; --surface:#171717; --surface-2:#262626; --well:#262626; --fill:#333333; --line:rgba(255,255,255,.1);
-  --ink:#fafafa; --muted:#a1a1a1; --shadow:none;
-  --accent:#7fa8ff; --accent-soft:#1b2a4a; --on-accent:#0e0e10;
-  --danger:#ff7a8f; --on-danger:#0e0e10;
-  --s-no-bg:#5c2414; --s-no-ink:#ffb199;
-  --s-yes-bg:#4d3a00; --s-yes-ink:#ffd966;
-  --s-paid-bg:#0f4a3a; --s-paid-ink:#a6f0d5;
-  --s-x-bg:#5a1440; --s-x-ink:#f7b2d9;
-  --a2-bg:#2f2266; --a2-ink:#d9ccff;
+  --cream:#141311; --sand:#24221e; --sand-2:#302d28;
+  --mango:#e3ad3a; --mint:#78c4a7; --mint-soft:#4f8b75; --lime:#c4d46a; --coral:#e0684d;
+  --field:#1d1b18; --line:rgba(243,239,230,.16);
+  --text:#f3efe6; --text-muted:#a8a092; --ink:var(--text); --muted:var(--text-muted);
+  --accent:#f3efe6; --on-accent:#141311;
+  --danger:#ff8a75; --on-danger:#141311;
+  --nav-bg:#2a2825; --nav-pill:#f3efe6; --nav-on-pill:#141311;
   color-scheme:dark;
   }
 }
@@ -61,11 +65,16 @@
 /* Geist from Google Fonts (v5, weights 400–600), latin + latin-ext (Czech letters) only */
 @font-face{font-family:'Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/geist-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:'Geist';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/geist-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+/* Space Grotesk (Google Fonts v22, weights 500–700) for headings and big numbers, latin + latin-ext (Czech letters) */
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/space-grotesk-latin-ext.woff2) format('woff2');unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:'Space Grotesk';font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/space-grotesk-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 /* Thai script (Slovník): Noto Sans Thai Looped, the looped style Thai signs and menus use; only Thai letters come from it */
 @font-face{font-family:'Noto Sans Thai Looped';font-style:normal;font-weight:400 600;font-display:swap;src:url(fonts/noto-sans-thai-looped.woff2) format('woff2');unicode-range:U+02D7,U+0303,U+0331,U+0E01-0E5B,U+200C-200D,U+25CC}
 /* Geist typography scale — values measured from https://vercel.com/geist/typography */
 :root {
   --font-geist-sans: "Geist Variable", "Geist", "GeistSans", "Noto Sans Thai Looped", ui-sans-serif, system-ui, sans-serif;
+  /* headings, place names and big numbers */
+  --font-display: "Space Grotesk", "Geist", "Noto Sans Thai Looped", ui-sans-serif, system-ui, sans-serif;
   --font-geist-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
 }
 
@@ -96,11 +105,9 @@
 
 *{box-sizing:border-box}
 .tabular-nums{font-variant-numeric:tabular-nums}
-/* overline: short all-caps titles need a little tracking to stay legible */
-.caps{text-transform:uppercase;letter-spacing:.06em}
 /* spacing steps: 16px between cards, 24px heading → content, 48px between parts of a screen, 32px before the bottom bar */
 .sec-head{margin:0 0 24px;padding-left:2px}
-.sec-head h2{margin:0;color:var(--ink)}
+.sec-head h2{margin:0;color:var(--ink);font:700 40px/44px var(--font-display);letter-spacing:-1.6px}
 html{scroll-behavior:smooth;scroll-padding-top:calc(var(--bar-h,0px) + 16px);background:var(--page)}
 body{margin:0;background:var(--page);color:var(--ink);font-family:var(--font-geist-sans);padding-bottom:env(safe-area-inset-bottom,0px)}
 
@@ -129,10 +136,9 @@ body[data-screen="slovnik"] .hero::after{display:none}
 .retry.spin::before{animation:spin .8s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 .retry[hidden]{display:none}
-/* the same compact title on every screen. "Hello Thailand! 2027" in Geist 600 at -0.06em is 8.53× its
-   font size wide, so 7% of the column width takes up about 60% of it on a phone */
-.hero h1{margin:0;white-space:nowrap;font-size:7cqw;line-height:1.2;letter-spacing:-0.06em}
-.hero h1 span{color:var(--accent)}
+/* the logotype: the tuk-tuk (Flaticon PNG used as a stencil, so it takes the text colour; mirrored to face right) and the name */
+.hero h1{margin:0;display:flex;align-items:center;gap:8px;white-space:nowrap;font:700 20px/1.2 var(--font-display);letter-spacing:-0.5px}
+.logo-mark{flex:none;width:30px;height:30px;background:var(--ink);-webkit-mask:url(tuk-tuk.png) center/contain no-repeat;mask:url(tuk-tuk.png) center/contain no-repeat;transform:scaleX(-1)}
 .save.err{background:color-mix(in srgb,var(--danger) 8%,var(--page));color:var(--danger)}
 .save{flex:none;padding:6px 14px;border-radius:999px;background:var(--accent-soft);color:var(--accent);white-space:nowrap}
 
@@ -144,39 +150,32 @@ body[data-screen="slovnik"] .hero::after{display:none}
 .overview > *,.overview .col > *{min-width:0}
 /* phone: one column with the countdown on top, then Trasa, then the calendar */
 @media (max-width:759px){ .overview .col{display:contents} #stats{order:-1} }
-.panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;box-shadow:var(--shadow)}
+.panel{background:var(--sand);border-radius:24px;padding:18px}
 /* card titles: sentence case, semibold (shadcn CardTitle) */
-.panel h2{margin:0 0 16px;color:var(--ink);font-size:15px;line-height:20px;font-weight:600;letter-spacing:-.01em;text-transform:none}
+.panel h2{margin:0 0 14px;color:var(--ink);font:700 19px/24px var(--font-display);letter-spacing:-.3px}
 .panel h2 strong{font-weight:600}
 .panel-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:-6px 0 16px}
 .panel-head h2{margin:0}
-/* Trasa: a vertical route, one compact row per stop, flights as the first and last rows */
-.route{position:relative;display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.route{--route-line:color-mix(in srgb,var(--muted) 45%,var(--surface));--route-done:var(--ink)}
-/* during the trip the line is solid up to the current stop (--here, set by JS) and light ahead */
-.route::before{content:"";position:absolute;left:15px;top:20px;bottom:20px;width:2px;background:linear-gradient(var(--route-done) var(--here,0px),var(--route-line) var(--here,0px))}
-.seg.past{--route-line:var(--route-done)}
-.seg.here[open] > summary.rt-row::before{background:var(--route-done)}
-.rt-row{display:grid;grid-template-columns:32px minmax(0,1fr) auto 56px;align-items:center;column-gap:10px;min-height:40px;padding-right:4px;border-radius:8px;color:var(--ink);text-decoration:none}
-.rt-mark{position:relative;z-index:1;display:grid;place-items:center}
-.rt-dot{box-sizing:border-box;width:12px;height:12px;border-radius:50%;background:var(--ink);box-shadow:0 0 0 4px var(--surface)}
-.seg.free .rt-dot{background:var(--surface);border:2px solid var(--muted)}
-.rt-plane{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent);box-shadow:0 0 0 4px var(--surface)}
-.rt-plane svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
-.rt-name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.rt-row.flight .rt-name{color:var(--accent);letter-spacing:.04em}
-.seg.free .rt-name{font-weight:400;color:var(--muted)}
-.rt-dates{color:var(--muted);white-space:nowrap}
-.rt-len{justify-self:stretch;text-align:center;padding:1px 0;border-radius:6px;background:var(--surface-2);color:var(--muted);font-weight:600;white-space:nowrap}
-.seg[open] .rt-len{background:var(--surface)}
+/* Trasa: one sand row per stop, the flights as lime rows at both ends */
+.trasa{background:none;padding:0}
+.trasa .panel-head{margin:0 0 10px;padding-left:4px}
+.route{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.rt-row{display:grid;grid-template-columns:minmax(0,1fr) auto 56px;align-items:center;column-gap:10px;min-height:50px;padding:0 12px 0 16px;border-radius:18px;background:var(--sand);color:var(--ink);text-decoration:none}
+.rt-row.flight{grid-template-columns:22px minmax(0,1fr) auto;background:var(--lime)}
+.rt-mark{display:grid;place-items:center}
+.rt-plane svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.rt-name{font:700 16px/1.25 var(--font-display);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg.free .rt-name{font:400 16px/1.25 var(--font-geist-sans);color:var(--muted)}
+.seg.past > .rt-row{color:var(--muted)}
+.rt-dates{white-space:nowrap}
+.rt-len{justify-self:stretch;text-align:center;padding:2px 0;border-radius:999px;background:var(--cream);font-weight:600;white-space:nowrap}
 .rt-len:empty{display:none}
-/* the stop we're at: blue row, ringed dot, which day of the stop it is (#timeline outranks the open and hover backgrounds) */
-#timeline .seg.here > summary.rt-row{min-height:52px;background:var(--accent-soft)}
-.seg.here .rt-dot{width:16px;height:16px;background:var(--accent);box-shadow:0 0 0 3px var(--accent-soft),0 0 0 5px var(--accent)}
-.seg.here .rt-name{font-weight:700}
-.rt-here{display:block;color:var(--accent);font-weight:600}
-.seg.here .rt-dates{color:var(--ink)}
-.seg.here .rt-len{background:var(--surface);color:var(--accent)}
+/* the stop we're at: a mango block, with which day of the stop it is */
+.seg.here > .rt-row,.seg.here[open]{background:var(--mango)}
+.seg.here > .rt-row{min-height:58px}
+.seg.here .rt-name{font-size:20px}
+.rt-here{display:block;font:600 13px/18px var(--font-geist-sans)}
+.seg.here .rt-len{background:var(--near-black);color:var(--mango)}
 /* screen-reader-only text */
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 /* overview of unplanned days + the add button, together on the right */
@@ -199,10 +198,6 @@ body[data-screen="slovnik"] .hero::after{display:none}
 /* countdown: the number of days as separate digit tiles, like a departures board */
 .cd-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin:0 0 14px}
 .cd-head h2{margin:0;color:var(--muted);font:400 14px/20px var(--font-geist-sans)}
-.cd-num{display:flex;align-items:flex-end;flex-wrap:wrap;gap:8px 12px}
-.cd-digits{display:flex;gap:4px}
-.cd-digit{min-width:46px;height:64px;padding:0 4px;display:grid;place-items:center;border:1px solid var(--line);border-radius:10px;background:var(--surface);box-shadow:var(--shadow);color:var(--ink);font:600 44px/1 var(--font-geist-sans);letter-spacing:-0.04em;font-variant-numeric:tabular-nums}
-.cd-unit{color:var(--muted);padding-bottom:8px}
 /* accommodation progress under the calendar: one bar split into status portions, lined up with the day
    columns (past the month labels), with the same small radius as the day cells and the count underneath */
 .cal-bar{display:grid;grid-template-columns:22px minmax(0,1fr);gap:6px 4px;margin:12px 0 0}
@@ -239,34 +234,23 @@ button.cal-day:hover{filter:brightness(.94)}
 .day.flash{animation:flash 1.8s ease-out}
 
 /* ---------- timeline ---------- */
-/* a stop is a Trasa row (<summary>) that opens into its days */
-.seg{position:relative}
+/* a stop is a Trasa row (<summary>) that opens into its days; open, the whole stop is one block */
+.seg{border-radius:24px}
 summary.rt-row{cursor:pointer;list-style:none;transition:background .15s}
 summary.rt-row::-webkit-details-marker{display:none}
-summary.rt-row:hover,.seg[open] > summary.rt-row{background:var(--surface-2)}
-/* an open stop covers the route line, so it doesn't run between the day cards */
-.seg[open] > .days{position:relative;z-index:1;margin:0;padding:8px 0 16px;background:var(--surface)}
-/* the route line only reaches an open stop's dot from above and restarts at the next dot: the open stop (and the
-   6px gap under it) covers the line, its row redraws the piece down into its dot, and the next row covers its
-   own top half and draws only from its dot down */
-.seg[open]{z-index:1;background:var(--surface);padding-bottom:6px;margin-bottom:-6px}
-.seg[open] > summary.rt-row{position:relative}
-.seg[open] > summary.rt-row::before,.seg[open] + .seg:not([open]) > summary.rt-row::before{content:"";position:absolute;left:15px;width:2px;background:var(--route-line)}
-.seg[open] > summary.rt-row::before{top:0;height:50%}
-.seg[open] + .seg:not([open]) > summary.rt-row,.seg[open] + .rt-row.flight{position:relative;z-index:1;background:var(--surface)}
-.seg[open] + .seg:not([open]) > summary.rt-row:hover{background:var(--surface-2)}
-.seg[open] + .seg:not([open]) > summary.rt-row::before{top:50%;bottom:0}
-.seg[open] + .seg[open] > summary.rt-row::before{display:none}
+@media (hover:hover){ .seg:not(.here) > summary.rt-row:hover{background:var(--sand-2)} }
+.seg[open]{background:var(--sand);padding:4px 6px 6px}
+.seg[open] > summary.rt-row{padding-left:12px;padding-right:6px}
+.seg[open] > .days{margin:0;padding:6px 0 0}
 /* actions for the whole stop, at the top of the open stop */
-.seg-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px}
-.seg-edit{min-height:40px;padding:0 14px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);cursor:pointer;box-shadow:var(--shadow);transition:background .15s}
-.seg-edit:hover{background:var(--surface-2)}
+.seg-tools{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 16px;padding:0 6px}
+.seg-edit{min-height:40px;padding:0 16px;border:0;border-radius:999px;background:var(--near-black);color:#fbf8f1;cursor:pointer}
 .days > .stop-form{margin-top:0}
-.days{display:grid;gap:16px}
-.seg-remove{justify-self:start;min-height:40px;padding:0 12px;border:0;background:none;color:var(--danger);cursor:pointer;border-radius:8px;transition:background .15s}
+.days{display:grid;gap:6px}
+.seg-remove{justify-self:start;min-height:40px;padding:0 12px;border:0;background:none;color:var(--danger);cursor:pointer;border-radius:999px;transition:background .15s}
 .seg-remove:hover{background:color-mix(in srgb,var(--danger) 10%,transparent)}
 /* the open stop's row stays pinned under the title bar while you scroll its days, so closing it is one tap away */
-.seg[open] > summary.rt-row{position:sticky;top:var(--bar-h,0px);z-index:2}
+.seg[open] > summary.rt-row{position:sticky;top:var(--bar-h,0px);z-index:2;background:inherit}
 /* day and accommodation cards read as text; tapping one (the whole card is a button) turns it into fields */
 .day,.day-stay{position:relative}
 .card-hit{position:absolute;inset:0;width:100%;margin:0;padding:0;border:0;border-radius:inherit;background:none;cursor:pointer;transition:background .15s}
@@ -340,8 +324,14 @@ select option{background:var(--surface);color:var(--ink)}
 .faq .ui{color:var(--accent)}
 .faq code{background:var(--surface-2);border-radius:6px;padding:3px 7px;overflow-wrap:anywhere}
 .faq-status{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:8px}
-.faq-status li{display:grid;grid-template-columns:10em 1fr;align-items:center;gap:12px}
+.faq-status li{display:grid;grid-template-columns:9.5em 1fr;align-items:center;gap:10px}
 .faq-status .sw{justify-self:start}
+/* the colour swatches in the guide; their labels are short, so the meanings get more room */
+.faq-colors li{grid-template-columns:6.5em 1fr}
+.sw.c-mango{background:var(--mango);color:var(--on-block)}
+.sw.c-mint{background:var(--mint);color:var(--on-block)}
+.sw.c-lime{background:var(--lime);color:var(--on-block)}
+.sw.c-coral{background:var(--coral);color:var(--on-block)}
 .faq .steps{margin:0;padding-left:20px;display:grid;gap:8px}
 .faq .steps:not(:last-child){margin-bottom:10px}
 .faq .steps code{display:inline-block;margin-top:6px}
@@ -614,6 +604,89 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 @media (prefers-reduced-motion:reduce){.phrase,.row-link,.day,.day-stay,.nav a,.nav-in.glide::before{transition:none}.phrase:active,.row-link:active,.day:has(> .card-hit:active),.day-stay:has(> .card-hit:active){transform:none}.pron[open] > p,.fold[open] > :not(summary),.seg[open] > .days{animation:none}}
 .stop-form input:focus,.stop-form select:focus,.dict-search:focus,.link-row input:focus,.convert input:focus{border-color:var(--muted);box-shadow:0 0 0 3px color-mix(in srgb,var(--muted) 30%,transparent);outline:none}
 [contenteditable]:focus{background:var(--surface);box-shadow:0 0 0 1px var(--muted),0 0 0 4px color-mix(in srgb,var(--muted) 25%,transparent);outline:none}
+
+/* ---------- Barvy: colour blocks and shapes (docs/adr/0001) ---------- */
+/* text on a colour block is near-black, in dark mode too */
+.today-card.now,.today-stay,.tomorrow,#stats,.cv-panel,.sos,.seg.here,.rt-row.flight,.days > .day-stay,.phrase.em,
+.cal-day.fly,.cal-day.s-paid,.cal-day.s-yes,.cal-day.today{--ink:var(--on-block);--muted:var(--on-block-muted);--line:rgba(18,18,18,.16);color:var(--ink)}
+/* cards inside a block go back to the page's own text colours */
+.days > .day,.stop-form{--ink:var(--text);--muted:var(--text-muted);color:var(--ink)}
+.today-card.now{background:var(--mango)}
+.today-stay,.days > .day-stay{background:var(--mint)}
+#stats,.cv-panel{background:var(--lime)}
+.sos,.phrase.em{background:var(--coral)}
+.tomorrow,.tomorrow:hover{background:var(--lime)}
+/* no borders or shadows: blocks 24px, rows and cards 18px, actions are pills */
+.day{background:var(--surface);border-radius:18px}
+.day-stay{border:0}
+.days > .day-stay{border-radius:18px;padding:16px}
+.row-link{border-radius:18px}
+.skel-card{border-radius:24px}
+.stop-form{border:0;border-radius:18px;background:var(--surface)}
+.stop-form input,.stop-form select,.link-row input,.convert input,.editing [contenteditable]{background:var(--field);border:1px solid var(--line);border-radius:12px;box-shadow:none}
+.avatar{background:var(--field)}
+.btn{border-radius:999px}
+.btn.primary,.add-stop,.navigate,.show-say{background:var(--near-black);color:#fbf8f1;border:0;box-shadow:none}
+.add-stop,.edit-links,.show-close{border:0;border-radius:999px;box-shadow:none}
+.edit-links,.show-close{background:var(--sand)}
+.navigate{min-height:50px;border-radius:16px}
+.offline{border-radius:999px}
+.tag{border-radius:999px;padding:1px 9px}
+.tag.now{background:var(--mango);color:var(--on-block)}
+.tm-when{letter-spacing:0}
+.sw{border-radius:999px;padding:4px 10px;font-weight:600}
+.when .dw{color:var(--ink)}
+/* type: Space Grotesk for headings, place names and big numbers */
+.hero h1{font:700 20px/1.2 var(--font-display);letter-spacing:-0.5px}
+@media (min-width:760px){ .hero h1{font-size:26px} .logo-mark{width:36px;height:36px} }
+.panel h2 strong{font-weight:700}
+.hero-page{font-family:var(--font-display);font-weight:700}
+.today-card .place-link{font-family:var(--font-display);font-weight:700;letter-spacing:-1px}
+.today-card.now .place-link.text-heading-32{font-size:44px;line-height:46px;letter-spacing:-1.8px}
+.today-card .today-head h2,.cd-head h2{color:var(--ink);font-weight:600}
+/* countdown: one big number on lime, the departure under it */
+.cd-head{margin:0 0 2px}
+.cd-big{margin:0;font:700 72px/76px var(--font-display);letter-spacing:-3px}
+.cd-when{margin:2px 0 0}
+/* calendar: how sorted each night is, in mint; today mango, flights lime, A² a black dot */
+.cal-wd{text-transform:none;letter-spacing:0;font-weight:600}
+.cal-day{min-height:46px;border-radius:12px;background:var(--cream);box-shadow:none;font:700 15px/1 var(--font-display)}
+.cal-day.off{background:none;opacity:.45}
+.cal-day.s-no{background:var(--cream);color:var(--ink)}
+.cal-day.s-yes{background:var(--mint-soft)}
+.cal-day.s-paid{background:var(--mint)}
+.cal-day.s-x{background:var(--cream);color:var(--muted);text-decoration:line-through}
+.cal-day.fly{background:var(--lime)}
+.cal-day.today{background:var(--mango);box-shadow:none}
+/* only "nothing booked" and flights keep a sign; colour says the rest */
+.cal-day.s-yes::before,.cal-day.s-paid::before,.cal-day.s-x::before{content:none}
+.cal-day.s-yes[data-mark],.cal-day.s-paid[data-mark],.cal-day.s-x[data-mark]{padding-bottom:2px}
+.cal-day.a2::after{background:var(--ink)}
+.cal-bar .meter{height:12px;background:var(--cream)}
+.meter i.s-paid{background:var(--mint)}
+.meter i.s-yes{background:var(--mint-soft)}
+.cal-bar span{color:var(--ink)}
+/* bottom bar: a dark pill, the current tab a light pill gliding under it */
+.nav-in{background:var(--nav-bg);border-radius:26px;padding:6px;gap:4px}
+.nav-in::before{top:6px;bottom:6px;border-radius:20px;background:var(--nav-pill);box-shadow:none}
+.nav a{color:var(--nav-ink);border-radius:20px}
+.nav a:hover{color:#fbf8f1}
+.nav a[aria-current="page"],.nav a[aria-current="page"]:hover{color:var(--nav-on-pill)}
+/* Slovník: sand cards, Pomoc coral */
+.phrase{background:var(--sand);border:0;box-shadow:none;border-radius:18px}
+.phrase:hover{background:var(--sand-2)}
+.phrase.em{box-shadow:none}
+.phrase.em:hover{background:var(--coral)}
+.phrase.em .cs,.phrase.em .rom{color:var(--ink)}
+.dict-group h3{color:var(--ink);font:700 19px/24px var(--font-display);letter-spacing:-.3px}
+.dict-search{min-height:48px;border:2px solid var(--ink);border-radius:16px;background-color:var(--field);box-shadow:none}
+.dict-jump button{border:0;background:var(--sand)}
+.dict-jump button:hover{background:var(--sand-2)}
+.pron summary{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+/* Průvodce */
+.call b{color:var(--ink);font:700 20px/1.2 var(--font-display)}
+.call .lang{background:var(--near-black);color:#fbf8f1;border-radius:999px}
+.info .fold summary h2,.fold summary h3{font:700 17px/22px var(--font-display);letter-spacing:-.2px}
 </style>
 </head>
 <body class="text-copy-16">
@@ -626,7 +699,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 </svg>
 <header class="hero">
   <div class="hero-in">
-    <div class="hero-title"><h1 class="text-heading-40">Hello <span>Thailand!</span> 2027</h1><p class="hero-page" id="heroPage" aria-hidden="true"></p></div>
+    <div class="hero-title"><h1><span class="logo-mark" aria-hidden="true"></span>Ťuk-ťuk</h1><p class="hero-page" id="heroPage" aria-hidden="true"></p></div>
   </div>
   <nav class="nav" aria-label="Hlavní navigace"><div class="nav-in">
     <a href="#/dnes" data-screen="dnes"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7a2 2 0 0 1 2 -2h12a2 2 0 0 1 2 2v12a2 2 0 0 1 -2 2h-12a2 2 0 0 1 -2 -2l0 -12"/><path d="M16 3l0 4"/><path d="M8 3l0 4"/><path d="M4 11l16 0"/><path d="M8 15h2v2h-2l0 -2"/></svg><span class="text-label-12">Dnes</span></a>
@@ -640,7 +713,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
   <header class="sec-head"><h2 class="text-heading-32">Plán</h2></header>
   <section class="overview">
     <div class="col">
-    <div class="panel">
+    <div class="panel trasa">
       <div class="panel-head"><h2 class="text-label-12 caps"><strong>Trasa</strong></h2></div>
       <div class="route" id="timeline"><span class="skel"></span><span class="skel"></span><span class="skel"></span></div>
       <div class="route-foot" id="routeFoot" hidden><button type="button" class="add-stop text-button-14" id="addStop" hidden>+ Přidat zastávku</button></div>
@@ -680,7 +753,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
 <section class="screen" data-screen="prakticke" id="screen-prakticke" tabindex="-1" hidden>
   <header class="sec-head"><h2 class="text-heading-32">Průvodce</h2></header>
   <div class="info">
-    <div class="panel">
+    <div class="panel cv-panel">
       <h2 class="text-label-12 caps"><strong>Přepočet</strong></h2>
       <div class="convert">
         <label class="text-label-13">Bahty (฿)<input id="cvThb" class="text-label-16 tabular-nums" inputmode="decimal" autocomplete="off" placeholder="0"></label>
@@ -688,7 +761,7 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
       </div>
       <p class="cv-rate text-label-12" id="cvRate"></p>
     </div>
-    <div class="panel">
+    <div class="panel sos">
       <h2 class="text-label-12 caps"><strong>Tísňová volání</strong></h2>
       <a class="call text-copy-16" href="tel:1155"><span>Turistická policie</span><span class="lang" title="Mluví anglicky"><span class="sr">mluví anglicky, </span><span aria-hidden="true">EN</span></span><b class="tabular-nums">1155</b></a>
       <a class="call text-copy-16" href="tel:191"><span>Policie</span><span class="lang" title="Mluví thajsky"><span class="sr">mluví thajsky, </span><span aria-hidden="true">TH</span></span><b class="tabular-nums">191</b></a>
@@ -830,16 +903,21 @@ button:focus-visible,select:focus-visible,a:focus-visible,input:focus-visible,te
     </details>
     <details class="fold">
       <summary><h3 class="text-label-14"><strong>Co znamenají barvy a značky?</strong></h3><span class="chev" aria-hidden="true"></span></summary>
-      <div class="a text-copy-16"><ul class="faq-status">
-        <li><span class="sw s-no text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-no"/></svg><strong>Nerezervováno</strong></span>zatím to nikdo nezařídil</li>
-        <li><span class="sw s-yes text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-yes"/></svg><strong>Rezervováno</strong></span>zamluveno, ale nezaplaceno</li>
-        <li><span class="sw s-paid text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-paid"/></svg><strong>Zaplaceno</strong></span>hotovo</li>
-        <li><span class="sw s-x text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-x"/></svg><strong>Zrušeno</strong></span>rezervace padla</li>
+      <div class="a text-copy-16"><p>Každá barva znamená vždycky totéž:</p>
+      <ul class="faq-status faq-colors">
+        <li><span class="sw c-mango text-label-14"><strong>Žlutá</strong></span>dnes a naše zastávka</li>
+        <li><span class="sw c-mint text-label-14"><strong>Zelená</strong></span>ubytování</li>
+        <li><span class="sw c-lime text-label-14"><strong>Limetková</strong></span>zítřek a lety</li>
+        <li><span class="sw c-coral text-label-14"><strong>Korálová</strong></span>pomoc a tísňová čísla</li>
       </ul>
-      <ul class="steps">
-        <li><strong>V kalendáři</strong> mají dny stejné barvy a značku: <strong>!</strong> nezařízeno, <strong>✓</strong> rezervováno, <strong>✓✓</strong> zaplaceno, <strong>×</strong> zrušeno, <strong>✈</strong> let. Dnešek má modrý rámeček a ťuknutím na den na něj skočíte.</li>
-        <li><strong>V Trase</strong> je zastávka, kde zrovna jsme, modře (třeba <strong>Den 2 ze 3</strong>) a cesta za námi je plnou čarou.</li>
-      </ul></div>
+      <p>Stav ubytování ukazuje černý štítek:</p>
+      <ul class="faq-status">
+        <li><span class="sw s-no text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-no"/></svg><strong>Nerezervováno</strong></span>nikdo nezařídil</li>
+        <li><span class="sw s-yes text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-yes"/></svg><strong>Rezervováno</strong></span>ještě nezaplaceno</li>
+        <li><span class="sw s-paid text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-paid"/></svg><strong>Zaplaceno</strong></span>hotovo</li>
+        <li><span class="sw s-x text-label-14"><svg class="face" aria-hidden="true"><use href="#face-s-x"/></svg><strong>Zrušeno</strong></span>padlo</li>
+      </ul>
+      <p><strong>V kalendáři</strong> je ubytování zeleně: sytá noc je zaplacená, světlá rezervovaná. <strong>!</strong> znamená, že noc nikdo nezařídil, přeškrtnutý den je zrušený a <strong>✈</strong> je let. Ťuknutím na den na něj skočíte.</p></div>
     </details>
   </section>
   </div>
@@ -881,7 +959,7 @@ function nowDate(){
     links.forEach(function(a){ if (a.dataset.screen === name) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     placePill();
     document.body.dataset.screen = name;
-    document.title = (name === 'domu' ? '' : NAMES[name] + ' – ') + 'Hello Thailand! 2027';
+    document.title = (name === 'domu' ? '' : NAMES[name] + ' – ') + 'Ťuk-ťuk';
     if (!first) { window.scrollTo({top: 0, left: 0, behavior: 'instant'}); secs[name].focus({preventScroll: true}); }
     syncTitle();
   }
@@ -1198,20 +1276,16 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     if (stopForm.hidden) addStop.hidden = !hasFree;
 
     var diff = daysBetween(todayStart(), FLIGHT_OUT);
-    // countdown to leaving Prague: 000 on the day we fly, gone once we've landed in Bangkok (Dnes takes over)
+    // countdown to leaving Prague: 0 dní on the day we fly, gone once we've landed in Bangkok (Dnes takes over)
     function zbyva(n){ return n >= 2 && n <= 4 ? 'zbývají' : 'zbývá'; }
     statsEl.innerHTML = '';
     statsEl.hidden = nowDate() >= LANDED;
     var top = el('div', 'cd-head'), h = el('h2', 'text-label-12 caps');
     h.appendChild(el('strong', null, 'Do odletu ' + zbyva(diff))); top.appendChild(h);
     statsEl.appendChild(top);
-    var box = el('div', 'cd-num'), digits = el('span', 'cd-digits');
-    digits.setAttribute('aria-hidden', 'true');
-    String(Math.max(diff, 0)).padStart(3, '0').split('').forEach(function(ch){ digits.appendChild(el('span', 'cd-digit', ch)); });
-    box.appendChild(digits);
-    box.appendChild(el('span', 'sr', Math.max(diff, 0) + ' '));
-    box.appendChild(el('span', 'cd-unit text-label-16', dny(Math.max(diff, 0))));
-    statsEl.appendChild(box);
+    var left = Math.max(diff, 0);
+    statsEl.appendChild(el('p', 'cd-big tabular-nums', left + ' ' + dny(left)));
+    statsEl.appendChild(el('p', 'cd-when text-copy-16', DAYS[FLIGHT_OUT.getDay()] + ' ' + fmt(FLIGHT_OUT) + ' v\u00a0' + OUT_TIME + ' z Prahy'));
     calEl.innerHTML = ""; calEl.appendChild(renderCalendar());
     renderToday();
   }
@@ -1302,7 +1376,9 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     } else if (n <= total) {
       var row = rows[n - 1], prev = n > 1 ? rows[n - 2] : null;
       var moving = prev && placeName(prev.lok) && placeName(row.lok) && placeName(prev.lok) !== placeName(row.lok);
-      todayEl.appendChild(dayCard(row, 'Dnes, den ' + n + zOf(total) + total, moving ? prev : null));
+      var td = dayCard(row, 'Dnes, den ' + n + zOf(total) + total, moving ? prev : null);
+      td.querySelector('.today-card').classList.add('now');
+      todayEl.appendChild(td);
       if (n < total) todayEl.appendChild(tomorrowRow(rows[n]));
     } else {
       var q = el('div', 'panel stats'), qh = el('h2', 'text-heading-24', 'Jsme doma! Díky za vzpomínky!'), qc = el('div', 'count');
@@ -1336,7 +1412,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
         var id = daysBetween(START, day) + 1, row = rows[id - 1];
         // the day we leave Prague comes before day 1: shown with a plane, like the flight home
         if (!row && sameDay(day, FLIGHT_OUT)) {
-          var out = el('span', 'cal-day text-label-13 tabular-nums', day.getDate()); out.setAttribute('data-mark', '✈'); out.title = 'Odlet z Prahy ' + OUT_TIME;
+          var out = el('span', 'cal-day text-label-13 tabular-nums', day.getDate()); out.classList.add('fly'); out.setAttribute('data-mark', '✈'); out.title = 'Odlet z Prahy ' + OUT_TIME;
           out.appendChild(el('span', 'sr', ', ' + DAYS[day.getDay()] + ' ' + fmt(day) + ', odlet z Prahy')); grid.appendChild(out); continue;
         }
         if (!row) { var off = el('span', 'cal-day off'); off.setAttribute('aria-hidden', 'true'); grid.appendChild(off); continue; }
@@ -1347,25 +1423,24 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
         b.title = 'Den ' + row.id + (row.lok ? ', ' + placeName(row.lok) : '') + (st ? ', ' + st.label : '');
         b.setAttribute('aria-label', DAYS[day.getDay()] + ' ' + fmt(day) + ', den ' + row.id + (row.lok ? ', ' + placeName(row.lok) : '') + ', ' + (home ? 'odlet domů' : st ? st.label : 'bez stavu') + (row.id <= A2_LAST ? ', s A²' : ''));
         if (st) b.setAttribute('data-mark', st.mark);
-        if (home) { b.setAttribute('data-mark', '✈'); b.title = 'Den ' + row.id + ', odlet domů'; }
+        if (home) { b.classList.add('fly'); b.setAttribute('data-mark', '✈'); b.title = 'Den ' + row.id + ', odlet domů'; }
         b.addEventListener('click', goToDay.bind(null, row.id));
         grid.appendChild(b);
       }
     });
     cal.appendChild(grid);
-    // how much accommodation is sorted, in the status colours of the days above
+    // how much accommodation is sorted, in mint like the days above: paid solid, booked pale
     var nights = rows.filter(function(r){ return !isHomeDay(r); }), c = {}, done = 0, total = nights.length;
     nights.forEach(function(r){ var st = stavOf(r.stav); if (st) { c[st.cls] = (c[st.cls] || 0) + 1; if (st.booked) done++; } });
     var bar = el('div', 'cal-bar'), meter = el('span', 'meter');
-    // paid first, then booked, not booked, cancelled
-    [STAV[2], STAV[1], STAV[0], STAV[3]].forEach(function(st){
+    [STAV[2], STAV[1]].forEach(function(st){
       var n = c[st.cls];
       if (!n) return;
-      var i = el('i'); i.style.width = (n / total * 100) + '%'; i.style.background = 'var(--' + st.cls + '-bg)'; i.title = st.label + ': ' + n; meter.appendChild(i);
+      var i = el('i', st.cls); i.style.width = (n / total * 100) + '%'; i.title = st.label + ': ' + n; meter.appendChild(i);
     });
     bar.appendChild(meter);
-    var left = total - done, note = el('span', 'text-label-12 tabular-nums');
-    if (left) { note.appendChild(el('strong', null, left)); note.appendChild(document.createTextNode(' ' + dny(left) + ' bez ubytování')); } else note.textContent = 'Ubytko zařízené';
+    var note = el('span', 'text-label-14 tabular-nums');
+    note.appendChild(el('strong', null, done + ' z ' + total)); note.appendChild(document.createTextNode(' nocí zařízeno' + (c['s-paid'] ? ', ' + c['s-paid'] + ' zaplacen' + (c['s-paid'] === 1 ? 'á' : c['s-paid'] < 5 ? 'é' : 'ých') : '')));
     bar.appendChild(note);
     cal.appendChild(bar);
     return cal;
@@ -1582,7 +1657,6 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
         openOnly(seg);
         head.scrollIntoView({behavior: SMOOTH(), block: 'start'});
       });
-      var mark = el('span', 'rt-mark'); mark.appendChild(el('span', 'rt-dot')); head.appendChild(mark);
       var nm = el('span', 'rt-name text-label-14', s.name || 'Bez místa');
       if (di >= 0) nm.appendChild(el('span', 'rt-here text-label-12', 'Den ' + (di + 1) + zOf(s.rows.length) + s.rows.length));
       head.appendChild(nm);
@@ -1602,17 +1676,7 @@ var SUPABASE_KEY = 'sb_publishable_7NDD7fqCwVlDIVxZ9vryHQ_ZsC2Db0C';
     });
     if (rows.length) timeline.appendChild(flightRow('home'));
     fitAll();
-    markHere();
   }
-  // the route line is solid down to the current stop's dot (0 before and after the trip: light all the way)
-  function markHere(){
-    var dot = timeline.querySelector('.seg.here > summary .rt-dot'), y = 0;
-    if (dot) y = dot.getBoundingClientRect().top + 8 - timeline.getBoundingClientRect().top - 20;
-    else if (timeline.querySelector('.seg.past') && !timeline.querySelector('.seg:not(.past)')) y = 1e5;
-    timeline.style.setProperty('--here', Math.max(y, 0) + 'px');
-  }
-  // the dot moves when Plán is shown or a stop opens or closes above it; both change the route's size
-  if (window.ResizeObserver) new ResizeObserver(function(){ markHere(); }).observe(timeline);
   // self-check of the parts that can lose data; open the app with ?selftest and look at the console
   if (/[?&]selftest\b/.test(location.search)) {
     var lt = 'Hotel | https://a.cz/x\nhttps://b.cz';
